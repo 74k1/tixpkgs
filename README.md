@@ -170,7 +170,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `keeper-sh` | `2.34.6` |
 | `lidarr` | `3.2.1.5196` |
 | `lightcraft` | `0.21.1` |
-| `lightcraft-bin` | `0.21.1` |
+| `lightcraft-bin` | `0.22.0` |
 | `logria` | `0.6.0` |
 | `m5burner` | `3-beta` |
 | `m5stack-imager` | `3.0.0` |
@@ -188,7 +188,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `pipemixer` | `0.5.1` |
 | `redlib` | `2026.1123.1-unstable-2026-11-26` |
 | `rybbit` | `2.9.3` |
-| `septabee` | `B_T32` |
+| `septabee` | `B_T33` |
 | `server-mono` | `0.1.0` |
 | `shitter` | `0-unstable-2026-11-13` |
 | `soundcraft` | `0.20.1` |
