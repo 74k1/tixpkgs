@@ -135,7 +135,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `blink-qt` | `7.4.0` |
 | `brimcap` | `1.18.0` |
 | `brscan-skey` | `0.3.6-0` |
-| `cadcraft` | `0.20.1` |
+| `cadcraft` | `0.21.0` |
 | `cadcraft-bin` | `0.21.0` |
 | `cli-microsoft365` | `12.0.0` |
 | `commet` | `0.5.2` |
