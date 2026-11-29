@@ -17,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cadcraft-bin";
-  version = "0.20.1";
+  version = "0.21.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/cadcraft/releases/download/v${finalAttrs.version}/cadcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-jmrR9IfWzUTby3PNiO8e+1IlKiBxCU8sI6RopkGgb6o=";
+    hash = "sha256-ZCgFVA6bqbySrqkB5wIMDzDghDdSMn9BrxYMXcebHro=";
   };
 
   nativeBuildInputs = [
