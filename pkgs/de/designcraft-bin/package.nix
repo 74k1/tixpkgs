@@ -17,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "designcraft-bin";
-  version = "0.21.1";
+  version = "0.22.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/designcraft/releases/download/v${finalAttrs.version}/designcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-KeHZZWrEm46H7AtnXInBNXtEZXcF40fV4Aaib57mouY=";
+    hash = "sha256-+PFYaGQWcMqGb6Bl4tQU1QudnEUt3qSsKokgQ8JC1Mc=";
   };
 
   nativeBuildInputs = [
