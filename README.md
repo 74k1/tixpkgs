@@ -146,7 +146,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `degoog` | `1.2.0` |
 | `degoog-mcp` | `0.4.1` |
 | `designcraft` | `0.21.1` |
-| `designcraft-bin` | `0.21.1` |
+| `designcraft-bin` | `0.22.0` |
 | `effectcraft` | `0.25.1` |
 | `effectcraft-bin` | `0.25.1` |
 | `enclosed` | `1.16.1` |
