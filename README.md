@@ -154,7 +154,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `ferroxide` | `0.5.0` |
 | `figcraft` | `0.18.1` |
 | `figcraft-bin` | `0.18.1` |
-| `filmcraft` | `0.20.1` |
+| `filmcraft` | `0.21.0` |
 | `filmcraft-bin` | `0.21.0` |
 | `fogpanther` | `0.9.0` |
 | `fourget` | `unstable-2026-11-27` |
