@@ -155,9 +155,9 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `figcraft` | `0.18.1` |
 | `figcraft-bin` | `0.18.1` |
 | `filmcraft` | `0.20.1` |
-| `filmcraft-bin` | `0.20.1` |
+| `filmcraft-bin` | `0.21.0` |
 | `fogpanther` | `0.9.0` |
-| `fourget` | `unstable-2026-11-25` |
+| `fourget` | `unstable-2026-11-27` |
 | `g3m` | `3.4.6` |
 | `godap` | `2.12.2` |
 | `gpd-pocket-4-pipewire` | `0-unstable-2025-04-08` |
