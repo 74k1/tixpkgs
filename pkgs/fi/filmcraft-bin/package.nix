@@ -18,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "filmcraft-bin";
-  version = "0.20.1";
+  version = "0.21.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/filmcraft/releases/download/v${finalAttrs.version}/filmcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-VmfHUFyR0q2d48SssVywL8nxOPrnTc6cfF8IvCnts6g=";
+    hash = "sha256-F0MFzpVf6bfIFgSIaR9m1natItJd0BbRkVs0OLjy3XE=";
   };
 
   nativeBuildInputs = [
