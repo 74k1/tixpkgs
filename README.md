@@ -163,7 +163,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `gpd-pocket-4-pipewire` | `0-unstable-2025-04-08` |
 | `gpt-load` | `2.0.0-rc.65` |
 | `gridcraft` | `0.19.1` |
-| `gridcraft-bin` | `0.19.1` |
+| `gridcraft-bin` | `0.20.0` |
 | `grimmory` | `3.5.0` |
 | `ida-ios-helper` | `1.0.23` |
 | `idahelper` | `1.0.18` |
