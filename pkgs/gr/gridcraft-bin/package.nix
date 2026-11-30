@@ -17,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gridcraft-bin";
-  version = "0.19.1";
+  version = "0.20.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/gridcraft/releases/download/v${finalAttrs.version}/gridcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-PpsJPuO+2LHwCOpWyNYOapaJDiQxe+K7uT5DHzydgRI=";
+    hash = "sha256-0e9GQ5k6dwxTu5uIRVDdmRx5un6PQRdHULh2nGwGKVg=";
   };
 
   nativeBuildInputs = [
