@@ -192,7 +192,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `server-mono` | `0.1.0` |
 | `shitter` | `0-unstable-2026-11-13` |
 | `soundcraft` | `0.20.1` |
-| `soundcraft-bin` | `0.20.1` |
+| `soundcraft-bin` | `0.21.0` |
 | `thunderbolt` | `0.1.107` |
 | `thunderbolt-cli` | `0.1.107` |
 | `trek` | `5.2.2` |
