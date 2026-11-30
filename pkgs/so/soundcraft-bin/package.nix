@@ -18,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "soundcraft-bin";
-  version = "0.20.1";
+  version = "0.21.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/soundcraft/releases/download/v${finalAttrs.version}/soundcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-ohfH9lu1XvTXQX8cIEJE2XTyXWt3lHdyfEQIANglYIE=";
+    hash = "sha256-jlaJk6RtNXq+f5Q/hYTSOUhIKPBw6y28brwvHZ9sdQ4=";
   };
 
   nativeBuildInputs = [
