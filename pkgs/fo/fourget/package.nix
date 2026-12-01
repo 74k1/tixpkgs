@@ -6,12 +6,12 @@
 
 stdenvNoCC.mkDerivation {
   pname = "4get";
-  version = "unstable-2026-11-27";
+  version = "unstable-2026-11-30";
 
   src = fetchgit {
     url = "https://git.lolcat.ca/lolcat/4get.git";
-    rev = "e03c582f74f440b4b381284588b077afda4dfe9a";
-    hash = "sha256-1JbV0Mc2P5zKZdmBFLpWLkEaFOlBNWNi3NfNSalRZUE=";
+    rev = "b120d441d5cc18d61df4b37068343e1569166a75";
+    hash = "sha256-geDU4mfSMYK6PYODs+XiVZqg8r1YupGOIZ50K6ZjcpE=";
   };
 
   installPhase = ''
