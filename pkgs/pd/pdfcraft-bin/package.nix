@@ -17,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pdfcraft-bin";
-  version = "0.23.0";
+  version = "0.23.1";
 
   src = fetchurl {
     url = "https://github.com/storytold/pdfcraft/releases/download/v${finalAttrs.version}/pdfcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-VF2wDGSBzLJsF9fPaOGfN6XXTJilI0hY+86Dx4MW1CA=";
+    hash = "sha256-MkS8z2me167zL7gK9+S11nMf5U5YIqXVvvjUFjZ6ciM=";
   };
 
   nativeBuildInputs = [
