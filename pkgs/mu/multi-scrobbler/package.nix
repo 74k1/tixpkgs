@@ -8,16 +8,16 @@
 
 buildNpmPackage rec {
   pname = "multi-scrobbler";
-  version = "0.21.3";
+  version = "0.21.4";
 
   src = fetchFromGitHub {
     owner = "FoxxMD";
     repo = "multi-scrobbler";
     rev = version;
-    hash = "sha256-VWICl+Uv0F3VRuFUbYpbkrgShLgtmw6B1DpgWumXQ/w=";
+    hash = "sha256-w/S+gzowl8vaDpIWD5AY7ZwxXFHo9ezG0nS1rFNE1jk=";
   };
 
-  npmDepsHash = "sha256-9DWgo+o7xMH9QlhnI2Z+cLGGDCPkVmPNSYl84vZck2w=";
+  npmDepsHash = "sha256-56GfBvoNOIoJ2HVeNl6EQbRQjcJJ+aH8Ou1JRlwjaIw=";
 
   npmBuildScript = "build:frontend";
 
