@@ -17,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "figcraft-bin";
-  version = "0.18.1";
+  version = "0.19.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/figcraft/releases/download/v${finalAttrs.version}/figcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-7Zq+6aAs+M4f6xod4Q5cBBSMTR97kSgIDX/mzbHw77Q=";
+    hash = "sha256-F67vC/8xBa4xXZ9LKreTq53LQs7m9jT64MAQc9wCFqU=";
   };
 
   nativeBuildInputs = [
