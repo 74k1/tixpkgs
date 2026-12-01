@@ -17,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vectorcraft-bin";
-  version = "0.24.1";
+  version = "0.25.1";
 
   src = fetchurl {
     url = "https://github.com/storytold/vectorcraft/releases/download/v${finalAttrs.version}/vectorcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-rmczCD0oGe/pgNdtQdGQjUD+SHu5pednkpK1P9jcSdc=";
+    hash = "sha256-F+i4XDgCJF0Ag6SpJmS1njFdyBzKbS8LX23/rTDYNZ0=";
   };
 
   nativeBuildInputs = [
