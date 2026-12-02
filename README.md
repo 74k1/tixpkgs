@@ -131,7 +131,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 <!-- BEGIN PACKAGES -->
 | Package | Version |
 |---|---|
-| `arcbrush` | `1.7.4` |
+| `arcbrush` | `1.7.5` |
 | `blink-qt` | `7.4.0` |
 | `brimcap` | `1.18.0` |
 | `brscan-skey` | `0.3.6-0` |
