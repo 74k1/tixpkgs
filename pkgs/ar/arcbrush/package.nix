@@ -6,11 +6,11 @@
 
 let
   pname = "arcbrush";
-  version = "1.7.4";
+  version = "1.7.5";
 
   src = fetchurl {
     url = "https://arcbrush.com/downloads/ArcBrush-${version}-x86_64.AppImage";
-    hash = "sha256-jlHXOAc0i1v8Hg+uVaQ7lHjUpJ5zclmyGhstokqrm6c=";
+    hash = "sha256-DWhAw/yaK6iN0SerPPRurSdstXszesQ2XBhjFp5uU58=";
   };
 in
 appimageTools.wrapType2 {
