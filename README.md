@@ -112,6 +112,7 @@ This flake exports NixOS modules in two ways:
 | `services.fourget` | [README](modules/nixos/services/fourget/README.md) |
 | `services.gpt-load` | [README](modules/nixos/services/gpt-load/README.md) |
 | `services.grimmory` | [README](modules/nixos/services/grimmory/README.md) |
+| `services.holyarrs` | [README](modules/nixos/services/holyarrs/README.md) |
 | `services.hydroxide` | [README](modules/nixos/services/hydroxide/README.md) |
 | `services.keeper-sh` | [README](modules/nixos/services/keeper-sh/README.md) |
 | `services.mc-gate` | [README](modules/nixos/services/mc-gate/README.md) |
@@ -165,6 +166,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `gridcraft` | `0.20.0` |
 | `gridcraft-bin` | `0.20.0` |
 | `grimmory` | `3.5.0` |
+| `holyarrs` | `1.3.6` |
 | `ida-ios-helper` | `1.0.23` |
 | `idahelper` | `1.0.18` |
 | `keeper-sh` | `2.34.11` |
