@@ -199,7 +199,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `thunderbolt` | `0.1.107` |
 | `thunderbolt-cli` | `0.1.107` |
 | `trek` | `5.2.2` |
-| `vectorcraft` | `0.25.1` |
+| `vectorcraft` | `0.25.2` |
 | `vectorcraft-bin` | `0.25.2` |
 | `whowatch` | `1.8.6` |
 | `wordcraft` | `0.19.1` |
