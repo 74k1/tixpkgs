@@ -191,7 +191,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `redlib` | `2026.1123.1-unstable-2026-11-26` |
 | `revng-studio` | `0-unstable-2026-12-03` |
 | `rybbit` | `2.9.3` |
-| `septabee` | `B_T33` |
+| `septabee` | `B_T34` |
 | `server-mono` | `0.1.0` |
 | `shitter` | `0-unstable-2026-11-13` |
 | `soundcraft` | `0.21.0` |
