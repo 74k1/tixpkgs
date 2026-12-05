@@ -203,7 +203,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `vectorcraft-bin` | `0.25.2` |
 | `whowatch` | `1.8.6` |
 | `wordcraft` | `0.19.1` |
-| `wordcraft-bin` | `0.19.1` |
+| `wordcraft-bin` | `0.20.1` |
 | `yopass` | `16.3.0` |
 | `zui` | `1.18.0` |
 <!-- END PACKAGES -->
