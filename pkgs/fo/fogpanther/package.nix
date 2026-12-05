@@ -48,7 +48,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fogpanther";
-  version = "0.9.0";
+  version = "0.9.1";
 
   src = stdenv.mkDerivation {
     name = "fogpanther-${finalAttrs.version}.tar.xz";
@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
       cacert
     ];
 
-    outputHash = "sha256-k4bvfpO6Bh3GAKjU0uHzOp0m047eEpfy5NO3YLfDZtw=";
+    outputHash = "sha256-5uoGvucY1CCtWpbi1EChrOTUXtOfd4mk/bY36/gLoSI=";
     outputHashAlgo = "sha256";
     outputHashMode = "flat";
 
