@@ -7,13 +7,13 @@
   nodejs_24,
 }:
 let
-  version = "1.3.27";
+  version = "1.3.28";
 
   src = fetchFromGitHub {
     owner = "HolyArrs";
     repo = "HolyArrs";
     tag = version;
-    hash = "sha256-6enlbPXmuYMOe1oHRJRlGcfBV8lrFPcUaIUtmPPX564=";
+    hash = "sha256-SzwjaHO4h1zjx1e7qHO3glK7ei51r/tfpim35fS8ReQ=";
   };
 
   web = buildNpmPackage {
