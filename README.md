@@ -153,7 +153,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `enclosed` | `1.16.1` |
 | `enclosed-cli` | `1.16.1` |
 | `ferroxide` | `0.5.0` |
-| `figcraft` | `0.19.0` |
+| `figcraft` | `0.20.0` |
 | `figcraft-bin` | `0.20.0` |
 | `filmcraft` | `0.21.0` |
 | `filmcraft-bin` | `0.21.0` |
