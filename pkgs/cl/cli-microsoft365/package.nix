@@ -7,17 +7,17 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "cli-microsoft365";
-  version = "12.0.0";
+  version = "12.1.0";
 
   src = fetchFromGitHub {
     owner = "pnp";
     repo = "cli-microsoft365";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gfXHbB4NN/ZLR+bOn8LDY7ezS9PWTjTi/kLCSDB0FeM=";
+    hash = "sha256-ABe+ZNR/toNefFCElWHBO5+OfflBfMJR1KQ4BlOjB0E=";
   };
 
   nodejs = nodejs_24;
-  npmDepsHash = "sha256-it7IZAjsfHbbAiOIa2D/01bA+pOS8nZs4bPEzHNGGHY=";
+  npmDepsHash = "sha256-msFABpRNp83GgS5b4kpWwuba7w5zpcdU2LEZhIGvtX8=";
 
   # Upstream ships npm-shrinkwrap.json with 354 entries that have no `resolved`
   # URLs (npm omits them for registry packages in some CI setups), so npm ci
@@ -25,7 +25,7 @@ buildNpmPackage (finalAttrs: {
   # instead; it pins the same versions and adds the missing URLs.
   postPatch = ''
     rm npm-shrinkwrap.json
-    cp ${./package-lock.json} package-lock.json
+    cp --no-preserve=mode ${./package-lock.json} package-lock.json
   '';
 
   # keytar (pulled in by the optional @azure/msal-node-extensions) has no
