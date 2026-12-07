@@ -179,14 +179,14 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `moonlight-qt-fork` | `6.21.46` |
 | `mpdq` | `2.4.5` |
 | `mtkclient` | `2.1.4` |
-| `multi-scrobbler` | `0.21.4` |
+| `multi-scrobbler` | `0.21.5` |
 | `outerbase-studio-desktop` | `0.1.29` |
 | `parallels-ras-client` | `22.0.28160` |
 | `pcre` | `8.45` |
 | `pdfcraft` | `0.22.0` |
 | `pdfcraft-bin` | `0.23.2` |
 | `photocraft` | `0.23.1` |
-| `photocraft-bin` | `0.24.0` |
+| `photocraft-bin` | `0.24.2` |
 | `pipemixer` | `0.5.1` |
 | `redlib` | `2026.1123.1-unstable-2026-11-26` |
 | `revng-studio` | `0-unstable-2026-12-03` |
