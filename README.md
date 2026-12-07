@@ -138,7 +138,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `brscan-skey` | `0.3.6-0` |
 | `cadcraft` | `0.21.0` |
 | `cadcraft-bin` | `0.21.0` |
-| `cli-microsoft365` | `12.0.0` |
+| `cli-microsoft365` | `12.1.0` |
 | `commet` | `0.5.2` |
 | `craft-anything` | `0.6.1` |
 | `craft-anything-bin` | `0.6.1` |
