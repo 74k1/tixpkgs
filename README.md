@@ -183,9 +183,9 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `outerbase-studio-desktop` | `0.1.29` |
 | `parallels-ras-client` | `22.0.28160` |
 | `pcre` | `8.45` |
-| `pdfcraft` | `0.22.0` |
+| `pdfcraft` | `0.23.2` |
 | `pdfcraft-bin` | `0.23.2` |
-| `photocraft` | `0.23.1` |
+| `photocraft` | `0.24.2` |
 | `photocraft-bin` | `0.24.2` |
 | `pipemixer` | `0.5.1` |
 | `redlib` | `2026.1123.1-unstable-2026-11-26` |
