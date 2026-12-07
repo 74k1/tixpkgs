@@ -25,7 +25,7 @@ buildNpmPackage (finalAttrs: {
   # instead; it pins the same versions and adds the missing URLs.
   postPatch = ''
     rm npm-shrinkwrap.json
-    cp ${./package-lock.json} package-lock.json
+    cp --no-preserve=mode ${./package-lock.json} package-lock.json
   '';
 
   # keytar (pulled in by the optional @azure/msal-node-extensions) has no
