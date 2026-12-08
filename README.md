@@ -155,7 +155,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `ferroxide` | `0.5.0` |
 | `figcraft` | `0.20.0` |
 | `figcraft-bin` | `0.20.0` |
-| `filmcraft` | `0.21.0` |
+| `filmcraft` | `0.21.1` |
 | `filmcraft-bin` | `0.21.1` |
 | `fogpanther` | `0.9.1` |
 | `fourget` | `unstable-2026-12-04` |
@@ -179,7 +179,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `moonlight-qt-fork` | `6.21.46` |
 | `mpdq` | `2.4.5` |
 | `mtkclient` | `2.1.4` |
-| `multi-scrobbler` | `0.21.5` |
+| `multi-scrobbler` | `0.21.6` |
 | `outerbase-studio-desktop` | `0.1.29` |
 | `parallels-ras-client` | `22.0.28160` |
 | `pcre` | `8.45` |
