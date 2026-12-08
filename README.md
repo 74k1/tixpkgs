@@ -166,7 +166,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `gridcraft` | `0.20.0` |
 | `gridcraft-bin` | `0.20.0` |
 | `grimmory` | `3.5.0` |
-| `holyarrs` | `1.3.28` |
+| `holyarrs` | `1.3.32` |
 | `hylki` | `2.0.0` |
 | `ida-ios-helper` | `1.0.23` |
 | `idahelper` | `1.0.18` |
