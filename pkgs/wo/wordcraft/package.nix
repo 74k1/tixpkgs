@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ autoPatchelfHook ];
 
   postPatch = ''
-    sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d' Cargo.toml
+    sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d; /^hayro = /d' Cargo.toml
   '';
 
   cargoHash = "sha256-Ju87zmAIyHa6GgP5WjEXKUWtCWr5O2gsoa8kXHc4syg=";
