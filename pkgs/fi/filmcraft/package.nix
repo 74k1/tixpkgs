@@ -14,20 +14,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "filmcraft";
-  version = "0.21.0";
+  version = "0.21.1";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "filmcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bcvDxOik8E+SOW2+N94RTl+mh/ewDGC3iJRTXiBi39g=";
+    hash = "sha256-cim0WQ84/2qYfCwxuq9BxA2UfxqJ3VIp1DaMgMvqpO0=";
   };
 
   postPatch = ''
     sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d' Cargo.toml
   '';
 
-  cargoHash = "sha256-LCZBFSMsuiRbRRuBXGk8cx9AiovlnCZZ08CtvxDzX8A=";
+  cargoHash = "sha256-Zh9mWINHTHz6mJzuexMMIILpEuECc15XtiEsiUzJwJk=";
 
 
   nativeBuildInputs = [ autoPatchelfHook pkg-config ];
