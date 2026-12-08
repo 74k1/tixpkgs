@@ -31,6 +31,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-WsTk2z40xWDPWxd0X/oDmUnqBd/qy/n+xvy6N7GCIFY=";
 
+  # [profile.release] sets codegen-units = 1. The ThinLTO links of vectorcraft
+  # and vectorcraft-cli then run out of memory on a 16 GB GitHub runner.
+  # Upstream's FreeBSD release builds use 16 for the same reason.
+  env.CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+
   cargoBuildFlags = [
     "-p"
     "vectorcraft"
