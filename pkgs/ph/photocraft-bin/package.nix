@@ -18,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "photocraft-bin";
-  version = "0.24.2";
+  version = "0.24.3";
 
   src = fetchurl {
     url = "https://github.com/storytold/photocraft/releases/download/v${finalAttrs.version}/photocraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-yDbWI3nCx7/DDlFrNGK0Ou8GqghyVjsSekcQ0R8DtFc=";
+    hash = "sha256-+OZBoOt1kRLXWAh755oHgYqK6Sz4Dh2qb7qS/xaiUkk=";
   };
 
   nativeBuildInputs = [
