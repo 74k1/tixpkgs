@@ -65,6 +65,10 @@ let
       substituteInPlace src/main/resources/application.yaml \
         --replace-fail "/app/data" "/var/lib/grimmory/data" \
         --replace-fail "/bookdrop" "/var/lib/grimmory/bookdrop"
+      # com.github.ben-manes.versions only adds a dependency report task. It
+      # pulls kotlin-stdlib at the Kotlin version that Gradle embeds, so each
+      # Gradle bump breaks deps.json.
+      sed -i '/id("com.github.ben-manes.versions")/d' build.gradle.kts
     '';
 
     passthru.updateScript = ./update.sh;

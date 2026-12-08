@@ -335,10 +335,16 @@ flutter347.buildFlutterApplication (finalAttrs: {
     runHook postInstall
   '';
 
-  extraWrapProgramArgs = ''
-    --prefix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
-    --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibraries}"
-  '';
+  extraWrapProgramArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ xdg-utils ])
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    (lib.makeLibraryPath runtimeLibraries)
+  ];
 
   passthru.updateScript = ./update.sh;
 
