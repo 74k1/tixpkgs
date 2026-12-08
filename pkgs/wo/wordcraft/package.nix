@@ -15,15 +15,26 @@
   wayland,
 }:
 
+let
+  # craft-font-subset depends on the git crate harfbuzz-subset-sys. Its build.rs
+  # compiles ../../src/harfbuzz-subset.cc from the root of the harfbuzz
+  # repository, but the cargo vendor step keeps only the crate directory.
+  harfbuzz = fetchFromGitHub {
+    owner = "storytold";
+    repo = "harfbuzz";
+    rev = "f32ed1e548eaa8852bff47e49a90629a013a2faa";
+    hash = "sha256-PlEbAy24wV10hgRVj5hNVA+x9f6nR6ltWKOPC2LTDZw=";
+  };
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wordcraft";
-  version = "0.19.1";
+  version = "0.20.2";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "wordcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3WNMejMynXJE6fDwZvVeYX43/bhpYUmTSE5t5ugbODI=";
+    hash = "sha256-PqwRU/OWkIuonCTt8viE9OtkVBHwy7zgHF9c0FYWtJQ=";
   };
 
   buildInputs = [
@@ -39,10 +50,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ autoPatchelfHook ];
 
   postPatch = ''
-    sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d' Cargo.toml
+    sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d; /^hayro = /d' Cargo.toml
+
+    if ! grep -qF 'storytold/harfbuzz.git?rev=${harfbuzz.rev}#' Cargo.lock; then
+      echo 'Cargo.lock uses another harfbuzz revision: update harfbuzz in package.nix' >&2
+      exit 1
+    fi
+    substituteInPlace "$cargoDepsCopy"/source-git-*/harfbuzz-subset-sys-*/build.rs \
+      --replace-fail '"../../src/harfbuzz-subset.cc"' '"${harfbuzz}/src/harfbuzz-subset.cc"'
   '';
 
-  cargoHash = "sha256-L/BZueDHcwEeEzmbqC+Ekk1bWTrLGrKueIin4/OeoY4=";
+  cargoHash = "sha256-Ju87zmAIyHa6GgP5WjEXKUWtCWr5O2gsoa8kXHc4syg=";
 
   cargoBuildFlags = [
     "-p"
