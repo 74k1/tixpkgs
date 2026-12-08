@@ -17,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "craft-anything-bin";
-  version = "0.6.1";
+  version = "0.7.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/craft-anything/releases/download/v${finalAttrs.version}/craft-anything-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-uaR5WnwpS9JmrX5T1T1vZ2GsPQIH7oLTezxXhGO+jks=";
+    hash = "sha256-VlZY3YFOUbNCyTr2kZCjA+cv4JQd4REltGFKOe3qtKY=";
   };
 
   nativeBuildInputs = [
