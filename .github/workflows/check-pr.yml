@@ -8,10 +8,55 @@ permissions:
   contents: read
 
 jobs:
-  changed-things:
-    name: Build changed packages and module checks
+  detect:
+    name: Detect changed packages and module checks
     runs-on: ubuntu-latest
     if: github.event.pull_request.draft == false
+    outputs:
+      packages: ${{ steps.detect.outputs.packages }}
+      module-checks: ${{ steps.detect.outputs.module-checks }}
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Fetch base commit
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags https://github.com/${{ github.repository }}.git "$BASE_SHA"
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+          extra_nix_config: |
+            extra-substituters = https://tixpkgs.cachix.org
+            extra-trusted-public-keys = tixpkgs.cachix.org-1:Q52x6PMD7ZuTC7oRihwp5lP9YaEaYtrfxYkwzEpjSRI=
+
+      - name: Test PR target selection
+        run: bash .github/tests/select-pr-checks.sh
+
+      - name: Detect changed packages and module checks
+        id: detect
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CACHIX_SKIP: ${{ vars.CACHIX_SKIP || '' }}
+        run: bash .github/scripts/select-pr-checks.sh
+
+  packages:
+    name: ${{ matrix.package }}
+    needs: detect
+    if: needs.detect.outputs.packages != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(needs.detect.outputs.packages) }}
     steps:
       - name: Free disk space
         uses: jlumbroso/free-disk-space@v1.3.1
@@ -50,14 +95,6 @@ jobs:
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
-
-      - name: Fetch base commit
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          set -euo pipefail
-          git fetch --no-tags https://github.com/${{ github.repository }}.git "$BASE_SHA"
 
       - uses: cachix/install-nix-action@v31
         with:
@@ -66,97 +103,74 @@ jobs:
             extra-substituters = https://tixpkgs.cachix.org
             extra-trusted-public-keys = tixpkgs.cachix.org-1:Q52x6PMD7ZuTC7oRihwp5lP9YaEaYtrfxYkwzEpjSRI=
 
-      - name: Test PR target selection
-        run: bash .github/tests/select-pr-checks.sh
-
-      - name: Detect changed packages and module checks
-        id: detect
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          CACHIX_SKIP: ${{ vars.CACHIX_SKIP || '' }}
-        run: bash .github/scripts/select-pr-checks.sh
-
       - uses: cachix/cachix-action@v17
         with:
           name: tixpkgs
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           useDaemon: false
 
-      - name: Build changed packages
+      - name: Build package
         env:
-          PACKAGES: ${{ steps.detect.outputs.packages }}
+          PACKAGE: ${{ matrix.package }}
         run: |
           set -euo pipefail
-
-          mapfile -t packages < <(jq -r '.[]' <<< "$PACKAGES")
-          if [ "${#packages[@]}" -eq 0 ]; then
-            echo "No changed packages to build."
-            exit 0
-          fi
-
-          log_directory="$(mktemp -d)"
-          trap 'rm -rf "$log_directory"' EXIT
-          failed=()
-          for pkg in "${packages[@]}"; do
-            echo "::group::package ${pkg}"
-            if nix build --print-build-logs ".#${pkg}" 2>&1 | tee "${log_directory}/${pkg}.log"; then
-              echo "Built package ${pkg}"
-            else
-              failed+=("${pkg}")
-            fi
-            echo "::endgroup::"
-          done
-
-          if [ "${#failed[@]}" -ne 0 ]; then
+          log="$RUNNER_TEMP/build.log"
+          if ! nix build --print-build-logs ".#${PACKAGE}" 2>&1 | tee "$log"; then
             {
-              echo '## Failed packages'
-              echo
-              if [ "${#failed[@]}" -le 5 ]; then
-                for pkg in "${failed[@]}"; do
-                  printf '### `%s`\n\n' "$pkg"
-                  echo '````text'
-                  tail -n 30 "${log_directory}/${pkg}.log"
-                  echo '````'
-                  echo
-                done
-              else
-                for pkg in "${failed[@]}"; do
-                  printf -- '- `%s`\n' "$pkg"
-                done
-                echo
-                echo 'More than five packages failed. See the build logs for details.'
-              fi
+              printf '### `%s`\n\n' "$PACKAGE"
+              echo '````text'
+              tail -n 30 "$log"
+              echo '````'
             } >> "$GITHUB_STEP_SUMMARY"
-            printf 'Failed packages: %s\n' "${failed[*]}" >&2
             exit 1
           fi
 
-      - name: Build module checks
-        if: ${{ !cancelled() && steps.detect.outcome == 'success' }}
+  module-checks:
+    name: ${{ matrix.check }}
+    needs: [detect, packages]
+    # Run after the package builds so that the checks can fetch the packages
+    # from Cachix. A failed package does not stop the checks of other modules.
+    if: ${{ !cancelled() && needs.detect.result == 'success' && needs.detect.outputs.module-checks != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: ${{ fromJson(needs.detect.outputs.module-checks) }}
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+          extra_nix_config: |
+            extra-substituters = https://tixpkgs.cachix.org
+            extra-trusted-public-keys = tixpkgs.cachix.org-1:Q52x6PMD7ZuTC7oRihwp5lP9YaEaYtrfxYkwzEpjSRI=
+
+      - name: Build module check
         env:
-          MODULE_CHECKS: ${{ steps.detect.outputs.module-checks }}
+          CHECK: ${{ matrix.check }}
+        run: nix build --print-build-logs ".#checks.x86_64-linux.${CHECK}"
+
+  # The protect-main ruleset and the auto-merge workflow use this job name.
+  # GitHub counts a skipped required check as passed, so this job also runs
+  # when an earlier job fails or the run is cancelled.
+  result:
+    name: Build changed packages and module checks
+    needs: [detect, packages, module-checks]
+    if: ${{ always() && github.event.pull_request.draft == false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check job results
+        env:
+          NEEDS: ${{ toJson(needs) }}
         run: |
           set -euo pipefail
-
-          mapfile -t checks < <(jq -r '.[]' <<< "$MODULE_CHECKS")
-          if [ "${#checks[@]}" -eq 0 ]; then
-            echo "No module checks to build."
-            exit 0
-          fi
-
-          failed=()
-          for check in "${checks[@]}"; do
-            echo "::group::module check ${check}"
-            if nix build --print-build-logs ".#checks.x86_64-linux.${check}"; then
-              echo "Built module check ${check}"
-            else
-              failed+=("${check}")
-            fi
-            echo "::endgroup::"
-          done
-
-          if [ "${#failed[@]}" -ne 0 ]; then
-            printf 'Failed module checks: %s\n' "${failed[*]}" >&2
-            exit 1
-          fi
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e '
+            .detect.result == "success" and
+            all(.[]; .result == "success" or .result == "skipped")
+          ' <<< "$NEEDS" > /dev/null
