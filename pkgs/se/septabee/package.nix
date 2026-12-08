@@ -23,11 +23,11 @@
 
 stdenv.mkDerivation rec {
   pname = "septabee";
-  version = "B_T33";
+  version = "B_T35";
 
   src = fetchurl {
     url = "https://downloads.septabee.com/SEPTABEE_DOWNLOADS/septabee_linux_${version}_offline.7z";
-    hash = "sha256-7ME8AUESd2iRthglza+Aqgpm8YWT8YF7fnDypClMZSg=";
+    hash = "sha256-O5GyIUrADKj6zmCyvN5vJCvHkwqVEVlNG5v4uEjpq9w=";
   };
 
   passthru.updateScript = ./update.sh;
