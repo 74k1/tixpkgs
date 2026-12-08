@@ -202,7 +202,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `vectorcraft` | `0.25.2` |
 | `vectorcraft-bin` | `0.25.3` |
 | `whowatch` | `1.8.6` |
-| `wordcraft` | `0.19.1` |
+| `wordcraft` | `0.20.2` |
 | `wordcraft-bin` | `0.20.2` |
 | `yopass` | `16.3.0` |
 | `zui` | `1.18.0` |
