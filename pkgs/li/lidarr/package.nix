@@ -14,11 +14,11 @@
 }:
 stdenv.mkDerivation rec {
   pname = "lidarr";
-  version = "3.2.1.5196";
+  version = "4.0.0.5292";
 
   src = fetchurl {
     url = "https://github.com/Lidarr/Lidarr/releases/download/v${version}/Lidarr.develop.${version}.linux-core-x64.tar.gz";
-    hash = "sha256-AJzkivP6qzRXjdH805Rcrn20L1RJx5meL/0g1goi7AY=";
+    hash = "sha256-awFM7Yw1h3RzhivskAH9dVtNJMEHFToenp5R2cQHYEY=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
