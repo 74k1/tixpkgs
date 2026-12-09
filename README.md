@@ -171,7 +171,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `ida-ios-helper` | `1.0.23` |
 | `idahelper` | `1.0.18` |
 | `keeper-sh` | `2.34.11` |
-| `lidarr` | `3.2.1.5196` |
+| `lidarr` | `4.0.0.5292` |
 | `lightcraft` | `0.22.0` |
 | `lightcraft-bin` | `0.22.0` |
 | `logria` | `0.6.0` |
