@@ -189,7 +189,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `photocraft` | `0.24.3` |
 | `photocraft-bin` | `0.24.4` |
 | `pipemixer` | `0.5.1` |
-| `redlib` | `2026.1123.1-unstable-2026-11-26` |
+| `redlib` | `2026.1209.2-unstable-2026-12-10` |
 | `revng-studio` | `0-unstable-2026-12-03` |
 | `rybbit` | `2.9.3` |
 | `septabee` | `B_T35` |
