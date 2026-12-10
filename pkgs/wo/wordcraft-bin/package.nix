@@ -17,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wordcraft-bin";
-  version = "0.20.2";
+  version = "0.21.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/wordcraft/releases/download/v${finalAttrs.version}/wordcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-816dzgmaXLBIM+b3U1aQAkTfPN+AO7WGAhANuYkWzPU=";
+    hash = "sha256-E5zGVudfsaTJRd7OKXh30MJMCROPWOWKBDGWX/S3s1Y=";
   };
 
   nativeBuildInputs = [
