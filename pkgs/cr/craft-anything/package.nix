@@ -17,13 +17,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "craft-anything";
-  version = "0.6.1";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "craft-anything";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dyVrrYM8X6HK5V3SfCGtAgkL3sSU2cPZqMA89WWkOm4=";
+    hash = "sha256-/aXh/18fmdg0AhKV72yDuS+h61aJfNL1MvvV6ESTjZk=";
   };
 
   buildInputs = [
@@ -61,7 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       'Set up Ghidra from Settings → Engines (Deep mode); it brings its own Java. On NixOS, use the nixpkgs ghidra and JDK instead.'
   '';
 
-  cargoHash = "sha256-jQV/FdM8TT2CyQ8OiK82Tmbmhg6YmToZ0XqKS7k7K1U=";
+  cargoHash = "sha256-UYJFK4YdZaATzkgVVR6ShJoDvJRHcNrV2xafZg0tOdg=";
 
   # The workspace also holds the wasm browser app and the CLI; build only the
   # desktop app.
