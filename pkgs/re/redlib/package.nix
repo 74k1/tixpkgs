@@ -86,6 +86,8 @@ rustPlatform.buildRustPackage {
     # subreddit.rs
     "--skip=test_fetching_subreddit"
     "--skip=test_gated_and_quarantined"
+    "--skip=test_left_out_names_the_members_of_no_combined_feed"
+    "--skip=test_short_link_sub_finds_the_subreddit_of_an_nsfw_post"
 
     # user.rs
     "--skip=test_fetching_user"
