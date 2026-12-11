@@ -140,7 +140,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `cadcraft-bin` | `0.21.0` |
 | `cli-microsoft365` | `12.1.0` |
 | `commet` | `0.5.2` |
-| `craft-anything` | `0.6.1` |
+| `craft-anything` | `0.7.0` |
 | `craft-anything-bin` | `0.7.0` |
 | `deckcraft` | `0.20.0` |
 | `deckcraft-bin` | `0.20.0` |
