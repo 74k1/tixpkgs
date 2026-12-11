@@ -11,13 +11,13 @@
   yarnConfigHook,
 }:
 let
-  version = "16.3.0";
+  version = "17.0.0";
 
   src = fetchFromGitHub {
     owner = "jhaals";
     repo = "yopass";
     rev = version;
-    hash = "sha256-TtYgXophCs4pj9qfntwe/jiVSCaRCIPwrX2G3WC6OvU=";
+    hash = "sha256-CJR0ewpoGZCkEVi9urHBGBv1gSdgSDW5sN47inURQrA=";
   };
 
   website = stdenvNoCC.mkDerivation (finalAttrs: {
@@ -28,7 +28,7 @@ let
 
     yarnOfflineCache = fetchYarnDeps {
       yarnLock = "${finalAttrs.src}/yarn.lock";
-      hash = "sha256-kNeHzjafZbgToxtIH+wRJy9iVZQiSM9+MPFj/Q0P/5c=";
+      hash = "sha256-uEClxMlVoO/5WH0U+OqiHwizK4qNqqGJ/UCAiqKMxE4=";
     };
 
     nativeBuildInputs = [
@@ -50,7 +50,7 @@ buildGo127Module (finalAttrs: {
   inherit version src;
   pname = "yopass";
 
-  vendorHash = "sha256-RA6NxehvddXV5cs5Cht1KPHMdCXkUZwZaId/ZDopA1E=";
+  vendorHash = "sha256-9FsjUiF5yYzjQczqd4uUdSTHEq7v/dW/ePHZzufe10k=";
 
   # Upstream ships a go.work since 14.10; vendor the module, not the workspace.
   env.GOWORK = "off";
