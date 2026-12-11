@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   autoPatchelfHook,
+  aws-lc,
   stdenv,
   dbus,
   fetchFromGitHub,
@@ -11,6 +12,7 @@
   libxi,
   libxkbcommon,
   libxrandr,
+  pkg-config,
   vulkan-loader,
   wayland,
 }:
@@ -27,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   buildInputs = [
+    aws-lc
     libx11
     libxcb
     libxcursor
@@ -38,7 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     stdenv.cc.cc.lib
   ];
 
-  nativeBuildInputs = [ autoPatchelfHook ];
+  nativeBuildInputs = [
+    autoPatchelfHook
+    pkg-config
+  ];
 
   # NixOS cannot run the pinned prebuilt downloads: Temurin, Ghidra and the
   # Android platform-tools are generic-Linux ELFs. The engine lookup already
