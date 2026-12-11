@@ -159,7 +159,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `filmcraft-bin` | `0.21.1` |
 | `fogpanther` | `0.9.1` |
 | `fourget` | `unstable-2026-12-10` |
-| `g3m` | `3.4.7` |
+| `g3m` | `3.4.8` |
 | `godap` | `2.12.2` |
 | `gpd-pocket-4-pipewire` | `0-unstable-2025-04-08` |
 | `gpt-load` | `2.0.0-rc.65` |
