@@ -1,5 +1,6 @@
 {
   aws-lc,
+  cacert,
   fetchFromGitHub,
   fetchYarnDeps,
   lib,
@@ -74,6 +75,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [ aws-lc ];
+
+  nativeCheckInputs = [ cacert ];
 
   env.YOPASS_VERSION = version;
 
