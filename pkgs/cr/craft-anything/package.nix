@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   autoPatchelfHook,
+  aws-lc,
   stdenv,
   dbus,
   fetchFromGitHub,
@@ -11,22 +12,24 @@
   libxi,
   libxkbcommon,
   libxrandr,
+  pkg-config,
   vulkan-loader,
   wayland,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "craft-anything";
-  version = "0.6.1";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "craft-anything";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dyVrrYM8X6HK5V3SfCGtAgkL3sSU2cPZqMA89WWkOm4=";
+    hash = "sha256-/aXh/18fmdg0AhKV72yDuS+h61aJfNL1MvvV6ESTjZk=";
   };
 
   buildInputs = [
+    aws-lc
     libx11
     libxcb
     libxcursor
@@ -38,15 +41,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     stdenv.cc.cc.lib
   ];
 
-  nativeBuildInputs = [ autoPatchelfHook ];
+  nativeBuildInputs = [
+    autoPatchelfHook
+    pkg-config
+  ];
 
   # NixOS cannot run the pinned prebuilt downloads: Temurin, Ghidra and the
   # Android platform-tools are generic-Linux ELFs. The engine lookup already
   # searches PATH, so say so in the messages people read.
   postPatch = ''
-    substituteInPlace crates/engine/src/tools/external_disasm_tools.rs \
-      --replace-fail 'Install {} and set its path in Settings → Engines.' \
-      'Install {} and set its path in Settings → Engines, or put it on your PATH. On NixOS, install it with nix shell nixpkgs#<package>.'
     substituteInPlace crates/engines/src/ghidra/protocol.rs \
       --replace-fail 'Check the Ghidra install and JDK in Settings → Engines.' \
       'Check the Ghidra install and JDK in Settings → Engines. On NixOS, use the nixpkgs ghidra and JDK: the pinned downloads cannot run there.'
@@ -61,7 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       'Set up Ghidra from Settings → Engines (Deep mode); it brings its own Java. On NixOS, use the nixpkgs ghidra and JDK instead.'
   '';
 
-  cargoHash = "sha256-jQV/FdM8TT2CyQ8OiK82Tmbmhg6YmToZ0XqKS7k7K1U=";
+  cargoHash = "sha256-UYJFK4YdZaATzkgVVR6ShJoDvJRHcNrV2xafZg0tOdg=";
 
   # The workspace also holds the wasm browser app and the CLI; build only the
   # desktop app.
