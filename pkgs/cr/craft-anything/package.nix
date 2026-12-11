@@ -44,9 +44,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Android platform-tools are generic-Linux ELFs. The engine lookup already
   # searches PATH, so say so in the messages people read.
   postPatch = ''
-    substituteInPlace crates/engine/src/tools/external_disasm_tools.rs \
-      --replace-fail 'Install {} and set its path in Settings → Engines.' \
-      'Install {} and set its path in Settings → Engines, or put it on your PATH. On NixOS, install it with nix shell nixpkgs#<package>.'
     substituteInPlace crates/engines/src/ghidra/protocol.rs \
       --replace-fail 'Check the Ghidra install and JDK in Settings → Engines.' \
       'Check the Ghidra install and JDK in Settings → Engines. On NixOS, use the nixpkgs ghidra and JDK: the pinned downloads cannot run there.'
