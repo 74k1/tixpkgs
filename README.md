@@ -178,7 +178,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `m5burner` | `3-beta` |
 | `m5stack-imager` | `3.0.0` |
 | `moonlight-qt-fork` | `6.5.12` |
-| `mpdq` | `2.4.5` |
+| `mpdq` | `2.4.6` |
 | `mtkclient` | `2.1.4` |
 | `multi-scrobbler` | `0.21.7` |
 | `outerbase-studio-desktop` | `0.1.29` |
