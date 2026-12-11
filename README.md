@@ -205,7 +205,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `whowatch` | `1.8.6` |
 | `wordcraft` | `0.21.0` |
 | `wordcraft-bin` | `0.21.0` |
-| `yopass` | `16.3.0` |
+| `yopass` | `17.0.0` |
 | `zui` | `1.18.0` |
 <!-- END PACKAGES -->
 
