@@ -1,23 +1,26 @@
 {
-  nix-update-script,
-  buildGo127Module,
+  aws-lc,
+  cacert,
   fetchFromGitHub,
   fetchYarnDeps,
   lib,
   makeBinaryWrapper,
+  nix-update-script,
   nodejs,
+  pkg-config,
+  rustPlatform,
   stdenvNoCC,
   yarnBuildHook,
   yarnConfigHook,
 }:
 let
-  version = "16.3.0";
+  version = "17.0.0";
 
   src = fetchFromGitHub {
     owner = "jhaals";
     repo = "yopass";
     rev = version;
-    hash = "sha256-TtYgXophCs4pj9qfntwe/jiVSCaRCIPwrX2G3WC6OvU=";
+    hash = "sha256-CJR0ewpoGZCkEVi9urHBGBv1gSdgSDW5sN47inURQrA=";
   };
 
   website = stdenvNoCC.mkDerivation (finalAttrs: {
@@ -28,7 +31,7 @@ let
 
     yarnOfflineCache = fetchYarnDeps {
       yarnLock = "${finalAttrs.src}/yarn.lock";
-      hash = "sha256-kNeHzjafZbgToxtIH+wRJy9iVZQiSM9+MPFj/Q0P/5c=";
+      hash = "sha256-uEClxMlVoO/5WH0U+OqiHwizK4qNqqGJ/UCAiqKMxE4=";
     };
 
     nativeBuildInputs = [
@@ -45,35 +48,43 @@ let
       runHook postInstall
     '';
   });
+
+  cli = rustPlatform.buildRustPackage {
+    pname = "yopass-cli";
+    inherit version src;
+
+    cargoRoot = "cli";
+    buildAndTestSubdir = "cli";
+    cargoLock.lockFile = src + "/cli/Cargo.lock";
+
+    # Integration tests in cli/tests/ require Go and the website's OpenPGP.js.
+    cargoTestFlags = [ "--bins" ];
+  };
 in
-buildGo127Module (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   inherit version src;
   pname = "yopass";
 
-  vendorHash = "sha256-RA6NxehvddXV5cs5Cht1KPHMdCXkUZwZaId/ZDopA1E=";
+  cargoRoot = "server";
+  buildAndTestSubdir = "server";
+  cargoLock.lockFile = src + "/server/Cargo.lock";
 
-  # Upstream ships a go.work since 14.10; vendor the module, not the workspace.
-  env.GOWORK = "off";
-
-  nativeBuildInputs = [ makeBinaryWrapper ];
-
-  subPackages = [
-    "cmd/yopass"
-    "cmd/yopass-server"
+  nativeBuildInputs = [
+    makeBinaryWrapper
+    pkg-config
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-    "-X main.version=${version}"
-  ];
+  buildInputs = [ aws-lc ];
 
-  checkFlags = [
-    # Disable tests that require network access
-    "-skip=TestSecretNotFoundError|TestNewServer"
-  ];
+  nativeCheckInputs = [ cacert ];
+
+  env.YOPASS_VERSION = version;
+
+  # Integration tests in server/tests/ require the Go server, Redis, or Memcached.
+  cargoTestFlags = [ "--lib" ];
 
   postInstall = ''
+    ln -s ${cli}/bin/yopass $out/bin/yopass
     wrapProgram $out/bin/yopass-server \
       --add-flags "--asset-path ${website}"
   '';
@@ -89,7 +100,7 @@ buildGo127Module (finalAttrs: {
   };
 
   passthru = {
-    inherit website;
+    inherit cli website;
     updateScript = nix-update-script { extraArgs = [ "--subpackage=website" ]; };
   };
 })
