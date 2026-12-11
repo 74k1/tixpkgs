@@ -11,7 +11,7 @@
 }:
 
 let
-  rev = "9a4f364a7e4e656775ffbb7956bc44da00ce18a7";
+  rev = "e3deb34d39408d7548c212423a2c71812824f759";
 
   # Changes when a theme file changes, so browsers drop the cached stylesheet.
   themesHash = builtins.substring 0 7 (
@@ -26,16 +26,16 @@ let
 in
 rustPlatform.buildRustPackage {
   pname = "redlib";
-  version = "2026.1209.2-unstable-2026-12-10";
+  version = "2026.1210.1-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "Nachtalb";
     repo = "redlib";
     inherit rev;
-    hash = "sha256-ATgEJW5Jr6viiBetG/8z2wqzzL1m5NCBfq+NVJ9Km1s=";
+    hash = "sha256-k0Bl44D0m+sXaFYTrIHDtWgLnN8KnzngUPb37Ol8SC8=";
   };
 
-  cargoHash = "sha256-TymkwN2Ufh+6rm7iKXqhJxAbW51LpnqRIKNoewUs9yc=";
+  cargoHash = "sha256-nDGwXOIb7JjnV9mvghUoh6qe/3OSiBKL+S1iUASNf90=";
 
   nativeBuildInputs = [
     pkg-config
