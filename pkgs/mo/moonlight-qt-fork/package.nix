@@ -2,8 +2,10 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  nix-update-script,
   qt6,
   pkg-config,
+  python3,
   vulkan-headers,
   SDL2,
   SDL2_ttf,
@@ -15,21 +17,22 @@
   libpulseaudio,
   libva,
   libvdpau,
+  libxcb,
   libxkbcommon,
   wayland,
   libdrm,
   pipewire,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "moonlight-qt-fork";
-  version = "6.21.46";
+  version = "6.5.12";
 
   src = fetchFromGitHub {
     owner = "qiin2333";
     repo = "moonlight-qt";
-    rev = "6856b26b30f1fdd46f88ed08eda50522ec91060f";
-    hash = "sha256-v3ZBOWRo82FXBoGs2dgAhzE1ugXEJzig7akRJ39As3Q=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-imzF6XnOOJ5YGpkBJ4tOAv6kFLrO5IYQVfQYKBOt6Zo=";
     fetchSubmodules = true;
   };
 
@@ -41,6 +44,7 @@ stdenv.mkDerivation {
     qt6.qmake
     qt6.wrapQtAppsHook
     pkg-config
+    python3
     vulkan-headers
   ];
 
@@ -61,12 +65,15 @@ stdenv.mkDerivation {
     libpulseaudio
     libva
     libvdpau
+    libxcb
     libxkbcommon
     pipewire
     qt6.qtwayland
     wayland
     libdrm
   ];
+
+  env.CI_VERSION = finalAttrs.version;
 
   qmakeFlags = [ "CONFIG+=disable-prebuilts" ];
 
@@ -83,12 +90,15 @@ stdenv.mkDerivation {
     patchelf --add-rpath ${pipewire}/lib $out/bin/.moonlight-wrapped
   '';
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "GameStream client for PCs (qiin2333 fork with enhanced streaming features)";
     homepage = "https://github.com/qiin2333/moonlight-qt";
+    changelog = "https://github.com/qiin2333/moonlight-qt/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ _74k1 ];
     platforms = lib.platforms.all;
     mainProgram = "moonlight";
   };
-}
+})
