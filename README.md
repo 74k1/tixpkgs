@@ -187,7 +187,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `pdfcraft` | `0.23.2` |
 | `pdfcraft-bin` | `0.23.2` |
 | `photocraft` | `0.24.4` |
-| `photocraft-bin` | `0.24.4` |
+| `photocraft-bin` | `0.24.6` |
 | `pipemixer` | `0.5.1` |
 | `redlib` | `2026.1209.2-unstable-2026-12-10` |
 | `revng-studio` | `0-unstable-2026-12-03` |
