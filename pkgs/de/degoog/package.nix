@@ -12,11 +12,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "degoog";
-  version = "1.2.0";
+  version = "1.3.0";
 
   src = fetchurl {
     url = "https://github.com/degoog-org/degoog/releases/download/${finalAttrs.version}/degoog_${finalAttrs.version}_prebuild.tar.gz";
-    hash = "sha256-C14OcFqLAauSIT/ehmhH1SdLutVzu8XuB1NsE6gFrYg=";
+    hash = "sha256-TZjJdi4XATfjDMkQHrfNYjeyvVNpiXdqqiOQAVLEXho=";
   };
 
   sourceRoot = "degoog";
