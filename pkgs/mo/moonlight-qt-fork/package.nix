@@ -21,6 +21,7 @@
   libxkbcommon,
   wayland,
   libdrm,
+  linuxPackages,
   pipewire,
 }:
 
@@ -76,6 +77,10 @@ stdenv.mkDerivation (finalAttrs: {
   env.CI_VERSION = finalAttrs.version;
 
   qmakeFlags = [ "CONFIG+=disable-prebuilts" ];
+
+  qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
+    "--suffix PATH : ${linuxPackages.usbip}/bin"
+  ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
     mkdir $out/Applications $out/bin
