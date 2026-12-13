@@ -9,13 +9,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "degoog-mcp";
-  version = "0.4.1";
+  version = "0.5.0";
 
   src = fetchFromGitHub {
     owner = "degoog-org";
     repo = "mcp";
     tag = finalAttrs.version;
-    hash = "sha256-bFKFOn9xYL+qpff9/Bj7ADwwpnb9LTNTZhBNoxJjD38=";
+    hash = "sha256-23Dm8fOk7mteXy+K0Bf5jJoOg8eI5cRK3uYYfk9OCQk=";
   };
 
   # Fixed-output `bun install`. --production skips devDependencies
