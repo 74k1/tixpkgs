@@ -85,6 +85,9 @@ buildGo127Module (finalAttrs: {
     updateScript = nix-update-script {
       extraArgs = [
         "--subpackage=website"
+        # Upstream only tags 2.0.0 release candidates. nix-update ignores
+        # versions that contain "rc" unless the preference is unstable.
+        "--version=unstable"
         "--version-regex=^v(2\\.[0-9]+\\.[0-9]+(?:-rc\\.[0-9]+)?)$"
       ];
     };
