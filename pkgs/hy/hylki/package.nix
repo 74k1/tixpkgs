@@ -38,6 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     pkg-config
+    # sequoia-openpgp's crypto-openssl backend (ossl) builds openssl-sys with bindgen.
+    rustPlatform.bindgenHook
     glib
     gettext
     wrapGAppsHook4
