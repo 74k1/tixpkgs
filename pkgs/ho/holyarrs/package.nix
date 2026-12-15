@@ -7,13 +7,13 @@
   nodejs_24,
 }:
 let
-  version = "1.3.32";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "HolyArrs";
     repo = "HolyArrs";
     tag = version;
-    hash = "sha256-LDhDaxjl3d4sjdnu7mjlOgaUOpGlRFJFJIC3CAGniIQ=";
+    hash = "sha256-Wx1AJ8O7g5/0g5p0PKO4MdpKdEaxShmKrAc79IHAJKk=";
   };
 
   web = buildNpmPackage {
@@ -24,7 +24,7 @@ let
     sourceRoot = "${src.name}/app/frontend";
 
     nodejs = nodejs_24;
-    npmDepsHash = "sha256-+QZT0p/I22rd4DEKT8Pp3OKYM9rfBPdnHI/TtJFMC9M=";
+    npmDepsHash = "sha256-AQI0ebBc8mTcxukR8y222+3KG0xk4Hu0w8PFDdatktc=";
     # Upstream installs with `npm ci --ignore-scripts`.
     npmRebuildFlags = [ "--ignore-scripts" ];
 
@@ -42,7 +42,7 @@ buildGo127Module (finalAttrs: {
   pname = "holyarrs";
   inherit version src;
 
-  vendorHash = "sha256-AknXESCgU3b6YeWoWxwAYCT9f2oK5B7y/m02v/ftl8U=";
+  vendorHash = "sha256-Ts1emRWTKFvkAs1AtZEdGwdJDZI/MEF01uz8bG1LtJQ=";
 
   # nixpkgs can trail upstream by a Go patch release. Any 1.27 toolchain builds it.
   postPatch = ''
