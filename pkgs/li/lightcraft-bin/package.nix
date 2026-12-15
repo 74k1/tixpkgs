@@ -17,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lightcraft-bin";
-  version = "0.22.0";
+  version = "0.23.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/lightcraft/releases/download/v${finalAttrs.version}/lightcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-44a2X3oGTu52RBqhiU/kHl+EDng9Ogx+1rXJY4u7e4U=";
+    hash = "sha256-V11Eb9tpAdjircKPs/FMzOLyd84s5vcLMHuBbT4W8ec=";
   };
 
   nativeBuildInputs = [
