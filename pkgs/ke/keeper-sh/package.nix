@@ -9,13 +9,13 @@
 }:
 
 let
-  version = "2.34.13";
+  version = "2.34.14";
 
   src = fetchFromGitHub {
     owner = "ridafkih";
     repo = "keeper.sh";
     rev = "v${version}";
-    hash = "sha256-S4IPCooARj3vfYjprYpRfZZxO8K2S/F/YWF7PsoidV4=";
+    hash = "sha256-DCayjx9RvTLmzEgrsVGwn/OqMQ89cMzs/sCayPVpRIg=";
   };
 
   # Fixed-output derivation that runs `bun install` with network access and
