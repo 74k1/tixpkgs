@@ -170,7 +170,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `hylki` | `2.1.1` |
 | `ida-ios-helper` | `1.0.23` |
 | `idahelper` | `1.0.18` |
-| `keeper-sh` | `2.34.13` |
+| `keeper-sh` | `2.34.14` |
 | `lidarr` | `4.0.0.5292` |
 | `lightcraft` | `0.22.0` |
 | `lightcraft-bin` | `0.22.0` |
