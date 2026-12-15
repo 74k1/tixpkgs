@@ -15,14 +15,14 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mpdq";
-  version = "2.4.6";
+  version = "2.4.8";
 
   src = fetchFromGitLab {
     domain = "gitlab.com";
     owner = "uriel1998";
     repo = "mpdq";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-mDQWRjU6uYF0QElUE2U2tSyfHHhabkYCv2anZVCyry8=";
+    hash = "sha256-og/D6+SJHq48hwAmqlcpAqO6H/pWdPkNHCAOOBsAf00=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
