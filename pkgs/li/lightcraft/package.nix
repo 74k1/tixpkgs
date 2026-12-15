@@ -12,13 +12,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lightcraft";
-  version = "0.22.0";
+  version = "0.23.0";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "lightcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EKbSyyRlafkuAh2SUV91ig26sazj9ymUM5huyELT45c=";
+    hash = "sha256-t3JjVrEufqZF9JA65rF0I6CELhwwYL6SP7ARTQBAoA8=";
   };
 
   buildInputs = [ stdenv.cc.cc.lib ];
@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d' Cargo.toml
   '';
 
-  cargoHash = "sha256-0VAJdRwrIEl5gF0jEaNfz9A9wJwMXql2odjP/o5tYLw=";
+  cargoHash = "sha256-nDKNJpIQdz40G7mQfOI882uRqiIMxG88hhoAhAiZ9Jk=";
 
   cargoBuildFlags = [
     "-p"
