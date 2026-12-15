@@ -10,12 +10,12 @@
   stdenvNoCC,
 }:
 let
-  version = "2.0.0-rc.65";
+  version = "2.0.0-rc.71";
   src = fetchFromGitHub {
     owner = "tbphp";
     repo = "gpt-load";
     tag = "v${version}";
-    hash = "sha256-UQA4+XyBIzO1pKViOFP9Ti9Th+UiaXKC0aTrelT5dTk=";
+    hash = "sha256-EjGsNXHoL5tYJxR0xRTGrC77LPLofSxeEtOdhtLcRzE=";
   };
 
   website = stdenvNoCC.mkDerivation (finalAttrs: {
@@ -36,7 +36,7 @@ let
         ;
       pnpm = pnpm_11;
       fetcherVersion = 5;
-      hash = "sha256-CkQWf3yYny0+w6pvqpsmSiXUy2y8neFneNiQcqgOHNg=";
+      hash = "sha256-s2wgX0uuXYyYiOkbpFYe2IlwPz/DyZsNl46OE8V/Wk0=";
     };
 
     nativeBuildInputs = [
@@ -64,7 +64,7 @@ buildGo127Module (finalAttrs: {
   pname = "gpt-load";
   inherit version src;
 
-  vendorHash = "sha256-mi9yuWaRP9Juyc8OTBjUUtc7qevz754yqOtjqhGEGN8=";
+  vendorHash = "sha256-qU9FQWRtTlQmKhscaTgXNwTkEsnWulA3CQSv8mt/6z4=";
   env.CGO_ENABLED = 0;
   subPackages = [ "." ];
   # The build sandbox returns EINVAL instead of EPERM for an unmapped group.
