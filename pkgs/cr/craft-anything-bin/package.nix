@@ -20,8 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.7.0";
 
   src = fetchurl {
-    url = "https://github.com/storytold/craft-anything/releases/download/v${finalAttrs.version}/craft-anything-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-VlZY3YFOUbNCyTr2kZCjA+cv4JQd4REltGFKOe3qtKY=";
+    url = "https://github.com/storytold/craft-anything/releases/download/v${finalAttrs.version}/craft-anything-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
+    hash =
+      {
+        x86_64-linux = "sha256-VlZY3YFOUbNCyTr2kZCjA+cv4JQd4REltGFKOe3qtKY=";
+        aarch64-linux = "sha256-KIZOCsRhGayYQKoAI9ykz/qREZLfD2/rR64gjfNGAmI=";
+      }
+      .${stdenv.hostPlatform.system};
   };
 
   nativeBuildInputs = [
@@ -83,7 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ _74k1 ];
     mainProgram = "craft-anything";
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
 })

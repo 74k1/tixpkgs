@@ -20,8 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.23.0";
 
   src = fetchurl {
-    url = "https://github.com/storytold/lightcraft/releases/download/v${finalAttrs.version}/lightcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-V11Eb9tpAdjircKPs/FMzOLyd84s5vcLMHuBbT4W8ec=";
+    url = "https://github.com/storytold/lightcraft/releases/download/v${finalAttrs.version}/lightcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
+    hash =
+      {
+        x86_64-linux = "sha256-V11Eb9tpAdjircKPs/FMzOLyd84s5vcLMHuBbT4W8ec=";
+        aarch64-linux = "sha256-VD4ykUbAJF/vZykDpX/6S2ELyKgNbni8adf2tAtGX18=";
+      }
+      .${stdenv.hostPlatform.system};
   };
 
   nativeBuildInputs = [
@@ -73,7 +78,10 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ _74k1 ];
     mainProgram = "lightcraft";
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
 })
