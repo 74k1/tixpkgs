@@ -109,6 +109,7 @@ This flake exports NixOS modules in two ways:
 | `services.brscan-skey` | [README](modules/nixos/services/brscan-skey/README.md) |
 | `services.degoog` | [README](modules/nixos/services/degoog/README.md) |
 | `services.enclosed` | [README](modules/nixos/services/enclosed/README.md) |
+| `services.figcraft-server` | [README](modules/nixos/services/figcraft-server/README.md) |
 | `services.fourget` | [README](modules/nixos/services/fourget/README.md) |
 | `services.gpt-load` | [README](modules/nixos/services/gpt-load/README.md) |
 | `services.grimmory` | [README](modules/nixos/services/grimmory/README.md) |
@@ -132,6 +133,8 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 <!-- BEGIN PACKAGES -->
 | Package | Version |
 |---|---|
+| `anicraft` | `0.3.0` |
+| `anicraft-bin` | `0.3.0` |
 | `arcbrush` | `1.7.6` |
 | `blink-qt` | `7.4.0` |
 | `brimcap` | `1.18.0` |
@@ -155,6 +158,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `ferroxide` | `0.5.0` |
 | `figcraft` | `0.20.0` |
 | `figcraft-bin` | `0.20.0` |
+| `figcraft-server` | `0.20.0` |
 | `filmcraft` | `0.21.1` |
 | `filmcraft-bin` | `0.21.1` |
 | `fogpanther` | `0.9.1` |
@@ -177,6 +181,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `logria` | `0.6.0` |
 | `m5burner` | `3-beta` |
 | `m5stack-imager` | `3.0.0` |
+| `materialcraft-bin` | `0.5.0` |
 | `moonlight-qt-fork` | `6.5.12` |
 | `mpdq` | `2.4.8` |
 | `mtkclient` | `2.1.4` |
@@ -198,6 +203,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `shitter` | `0-unstable-2026-11-13` |
 | `soundcraft` | `0.21.0` |
 | `soundcraft-bin` | `0.21.0` |
+| `texturecraft-bin` | `0.7.3` |
 | `thunderbolt` | `0.1.107` |
 | `thunderbolt-cli` | `0.1.107` |
 | `trek` | `5.3.0` |
