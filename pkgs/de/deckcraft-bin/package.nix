@@ -21,8 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.20.0";
 
   src = fetchurl {
-    url = "https://github.com/storytold/deckcraft/releases/download/v${finalAttrs.version}/deckcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-UjIR1UCom/npdQ7Qjf5bAKNafDPosPujF11UJgG+WLc=";
+    url = "https://github.com/storytold/deckcraft/releases/download/v${finalAttrs.version}/deckcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
+    hash =
+      {
+        x86_64-linux = "sha256-UjIR1UCom/npdQ7Qjf5bAKNafDPosPujF11UJgG+WLc=";
+        aarch64-linux = "sha256-lqZrE9B1GV1c2BPB1RRLfx20LSO1oTiJ8p0qmyzTwtc=";
+      }
+      .${stdenv.hostPlatform.system};
   };
 
   nativeBuildInputs = [
@@ -81,7 +86,10 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ _74k1 ];
     mainProgram = "deckcraft";
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
 })

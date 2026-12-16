@@ -20,8 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.21.0";
 
   src = fetchurl {
-    url = "https://github.com/storytold/wordcraft/releases/download/v${finalAttrs.version}/wordcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-E5zGVudfsaTJRd7OKXh30MJMCROPWOWKBDGWX/S3s1Y=";
+    url = "https://github.com/storytold/wordcraft/releases/download/v${finalAttrs.version}/wordcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
+    hash =
+      {
+        x86_64-linux = "sha256-E5zGVudfsaTJRd7OKXh30MJMCROPWOWKBDGWX/S3s1Y=";
+        aarch64-linux = "sha256-F3UkR3GU4eP93p6GT8Eg5qZe7gbDPVf2fIU3TDfbhyI=";
+      }
+      .${stdenv.hostPlatform.system};
   };
 
   nativeBuildInputs = [
@@ -78,7 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ _74k1 ];
     mainProgram = "wordcraft";
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
 })

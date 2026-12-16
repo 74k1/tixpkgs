@@ -20,8 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.20.0";
 
   src = fetchurl {
-    url = "https://github.com/storytold/figcraft/releases/download/v${finalAttrs.version}/figcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-+CgCLoE4AfmQ/Aa1fxOSu0yxKwrrEbqaAJwr6IVwGpg=";
+    url = "https://github.com/storytold/figcraft/releases/download/v${finalAttrs.version}/figcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
+    hash =
+      {
+        x86_64-linux = "sha256-+CgCLoE4AfmQ/Aa1fxOSu0yxKwrrEbqaAJwr6IVwGpg=";
+        aarch64-linux = "sha256-tjzRO3MY4bPG3eCmwHXqQHECw7C7lJ06HYir6bdkM7k=";
+      }
+      .${stdenv.hostPlatform.system};
   };
 
   nativeBuildInputs = [
@@ -78,7 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ _74k1 ];
     mainProgram = "figcraft";
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
 })

@@ -20,8 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.23.2";
 
   src = fetchurl {
-    url = "https://github.com/storytold/pdfcraft/releases/download/v${finalAttrs.version}/pdfcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-o7uUxkXQ+nf8lI2s8hGZvdP9mBLw1QYmipdQdjXjRPg=";
+    url = "https://github.com/storytold/pdfcraft/releases/download/v${finalAttrs.version}/pdfcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
+    hash =
+      {
+        x86_64-linux = "sha256-o7uUxkXQ+nf8lI2s8hGZvdP9mBLw1QYmipdQdjXjRPg=";
+        aarch64-linux = "sha256-xRdhHceS0Ao9705JR+AnWLdBSUlyoXIqTknUUg0dZvw=";
+      }
+      .${stdenv.hostPlatform.system};
   };
 
   nativeBuildInputs = [
@@ -73,7 +78,10 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ _74k1 ];
     mainProgram = "pdfcraft";
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
 })
