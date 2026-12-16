@@ -125,6 +125,11 @@ while IFS= read -r file; do
                 add_unique packages.txt enclosed-cli
               fi
               ;;
+            figcraft)
+              if package_exists figcraft-server; then
+                add_unique packages.txt figcraft-server
+              fi
+              ;;
           esac
         else
           printf 'Changed package path %s maps to %s, but that package is not currently exported.\n' \

@@ -91,6 +91,7 @@ jobs:
                     # Companion packages built from another package's source tree.
                     case "$package" in
                       enclosed) candidates+=("enclosed-cli") ;;
+                      figcraft) candidates+=("figcraft-server") ;;
                     esac
                   fi
                   ;;
