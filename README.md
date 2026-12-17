@@ -188,7 +188,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `mtkclient` | `2.1.4` |
 | `multi-scrobbler` | `0.21.7` |
 | `outerbase-studio-desktop` | `0.1.29` |
-| `parallels-ras-client` | `22.0.28160` |
+| `parallels-ras-client` | `22.0.28280` |
 | `pcre` | `8.45` |
 | `pdfcraft` | `0.23.2` |
 | `pdfcraft-bin` | `0.23.2` |
