@@ -12,13 +12,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vectorcraft";
-  version = "0.25.3";
+  version = "0.26.0";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "vectorcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8tuO9rGVCdVUFtCr0u1x/NREXoJxoNjN6HcrtuZbues=";
+    hash = "sha256-IFnCSNsxcxz5Vr6PGKniwtIi+YJtS6Pk1AqQaR+mbac=";
   };
 
   buildInputs = [ stdenv.cc.cc.lib ];
@@ -29,14 +29,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d' Cargo.toml
   '';
 
-  cargoHash = "sha256-WsTk2z40xWDPWxd0X/oDmUnqBd/qy/n+xvy6N7GCIFY=";
+  cargoHash = "sha256-DqgO8SpVXmxh9hhxFEexwHTt2ZBtYxU0NuNScsyM6E0=";
 
   # [profile.release] sets codegen-units = 1. The ThinLTO links of vectorcraft
   # and vectorcraft-cli then run out of memory on a 16 GB GitHub runner.
   # Upstream's FreeBSD release builds use 16 for the same reason.
   env.CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
 
+  # rust-version = "1.100" only gates the build. The 0.26.0 sources use no
+  # API newer than 1.97. Remove this flag when nixpkgs ships rustc 1.100.
   cargoBuildFlags = [
+    "--ignore-rust-version"
     "-p"
     "vectorcraft"
     "-p"
