@@ -17,13 +17,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "materialcraft";
-  version = "0.5.0";
+  version = "0.5.1";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "materialcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-whKwfCXePVQ0QQRugEQcJhi+80fnk7Hp4zm9Wd7Ofik=";
+    hash = "sha256-nISD1zsguI/gt6gaCTnls9xXtbvyOVym5pTMwSWQpBM=";
   };
 
   buildInputs = [
@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sed -i -E '/^(egui_demo_lib|egui_extras|egui_inspection|egui_system_font_provider|hayro|hayro-cmap|hayro-interpret|hayro-jbig2|hayro-postscript|hayro-syntax|krilla|vello_common|vello_cpu) = \{ git = /d' Cargo.toml
   '';
 
-  cargoHash = "sha256-Ank7Nu/IPRDuIrIkagF1ZSxxKhNOHE5DP8b+51Zm234=";
+  cargoHash = "sha256-zJz+RTukZTlA9Rcg9wzc29ozcnjvZh04O/fZyTGmoBo=";
 
   cargoBuildFlags = [
     "-p"
