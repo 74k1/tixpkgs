@@ -17,13 +17,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "texturecraft";
-  version = "0.7.3";
+  version = "0.7.4";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "texturecraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-np74KHJFUs8cCqsmc/Hrplf/zzU9588qodGg0kmmjB8=";
+    hash = "sha256-zhj5H4Kh06ri9FwLYzPFN4SW/Oe3kkjYb8Mzjm8ck+I=";
   };
 
   buildInputs = [
@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [ autoPatchelfHook ];
 
-  cargoHash = "sha256-mn73LzdzgBW7WFzehKvlZWJEomwYI+IOMZvw4+SI+t4=";
+  cargoHash = "sha256-4QrbrKBulp4nNMeNJLfhkphqSNrOo1mx2Hfw3/jQbgU=";
 
   cargoBuildFlags = [
     "-p"
