@@ -181,7 +181,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `logria` | `0.6.0` |
 | `m5burner` | `3-beta` |
 | `m5stack-imager` | `3.0.0` |
-| `materialcraft` | `0.5.0` |
+| `materialcraft` | `0.5.1` |
 | `materialcraft-bin` | `0.5.0` |
 | `moonlight-qt-fork` | `6.5.12` |
 | `mpdq` | `2.4.8` |
