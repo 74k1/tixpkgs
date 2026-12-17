@@ -24,12 +24,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "parallels-ras-client";
-  version = "22.0.28160";
+  version = "22.0.28280";
 
   src = fetchurl {
     # The directory version is independent from the archive version.
-    url = "https://download.parallels.com/ras/v22/22.0.0.28160/RASClient-22.0.28160_x86_64.tar.bz2";
-    hash = "sha256-1lBrHRAl3r6ZyodSBex2Kj0tVTPy0v7DjrB8JhHeK9Q=";
+    url = "https://download.parallels.com/ras/v22/22.0.1.28280/RASClient-22.0.28280_x86_64.tar.bz2";
+    hash = "sha256-5OV1ixRRqszamsXdGmUoftvbvVhfJnm9GQfJ11sBUmg=";
   };
 
   nativeBuildInputs = [
