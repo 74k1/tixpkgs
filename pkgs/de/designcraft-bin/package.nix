@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "designcraft-bin";
-  version = "0.22.0";
+  version = "0.23.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/designcraft/releases/download/v${finalAttrs.version}/designcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-+PFYaGQWcMqGb6Bl4tQU1QudnEUt3qSsKokgQ8JC1Mc=";
-        aarch64-linux = "sha256-U1/iSERUxgP9Rciimky70vGlqEPolaVbvGvZAZ3tTag=";
+        x86_64-linux = "sha256-ryzdWkV+xADDkX6C1DyIZ9X0DNZ6guvIcO4+s+twJLs=";
+        aarch64-linux = "sha256-Q8vkF2GvWgbZNTN8XvxlYZIh+rXC1+3C7aIOAIyBIsU=";
       }
       .${stdenv.hostPlatform.system};
   };
