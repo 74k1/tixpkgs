@@ -18,14 +18,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "effectcraft-bin";
-  version = "0.26.0";
+  version = "0.27.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/effectcraft/releases/download/v${finalAttrs.version}/effectcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-sU6n5H0y10ReDRBzc1KLYZxJvM86lxXkALb1Yyte4NU=";
-        aarch64-linux = "sha256-f0cBzB4lKNAB6oAqrQjXcJ91+75YCtpj/OVYOE5rT3E=";
+        x86_64-linux = "sha256-t6M4R5fXoXHWx0Pkyj6hcZGzwFiRY/qj0ne2nIEqKJc=";
+        aarch64-linux = "sha256-M+kCP23opktDzYl7hJrptb3sGeeY6btd0fzY4Cc9viQ=";
       }
       .${stdenv.hostPlatform.system};
   };
