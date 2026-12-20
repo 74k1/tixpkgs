@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "figcraft-bin";
-  version = "0.20.0";
+  version = "0.21.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/figcraft/releases/download/v${finalAttrs.version}/figcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-+CgCLoE4AfmQ/Aa1fxOSu0yxKwrrEbqaAJwr6IVwGpg=";
-        aarch64-linux = "sha256-tjzRO3MY4bPG3eCmwHXqQHECw7C7lJ06HYir6bdkM7k=";
+        x86_64-linux = "sha256-drsC7hzOT1ZxZ1dmR7Gi8D+8KUBPRZbBj/MNudsaJPY=";
+        aarch64-linux = "sha256-Y2SBHRgKtfuUlxiGiddS603E9PXO3AYxVyF+Olde9sQ=";
       }
       .${stdenv.hostPlatform.system};
   };
