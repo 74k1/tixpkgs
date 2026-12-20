@@ -18,14 +18,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "anicraft-bin";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/anicraft/releases/download/v${finalAttrs.version}/anicraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-dkxZUENad/hDIkVu3ru6dt2T4nS/zh4F6Qqc4keijQg=";
-        aarch64-linux = "sha256-E9YhysTPN/z5YVnT8n8OdzFPuiCOboDC7jmNDJ9T+EI=";
+        x86_64-linux = "sha256-9ecdlTsL5+JPjI6fvd1uac/hdzu6wh8UWNjtHcLf+Cs=";
+        aarch64-linux = "sha256-luU6afSSzTDi3R0AAtsadqr1EUqjtxj/041VbId+ZPU=";
       }
       .${stdenv.hostPlatform.system};
   };
