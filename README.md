@@ -149,7 +149,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `deckcraft-bin` | `0.20.0` |
 | `degoog` | `1.3.0` |
 | `degoog-mcp` | `0.5.0` |
-| `designcraft` | `0.22.0` |
+| `designcraft` | `0.23.0` |
 | `designcraft-bin` | `0.23.0` |
 | `effectcraft` | `0.26.0` |
 | `effectcraft-bin` | `0.27.0` |
