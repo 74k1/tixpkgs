@@ -152,7 +152,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `designcraft` | `0.22.0` |
 | `designcraft-bin` | `0.23.0` |
 | `effectcraft` | `0.26.0` |
-| `effectcraft-bin` | `0.26.0` |
+| `effectcraft-bin` | `0.27.0` |
 | `enclosed` | `1.16.1` |
 | `enclosed-cli` | `1.16.1` |
 | `ferroxide` | `0.5.0` |
