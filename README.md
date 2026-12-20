@@ -140,7 +140,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `brimcap` | `1.18.0` |
 | `brscan-skey` | `0.3.6-0` |
 | `cadcraft` | `0.22.1` |
-| `cadcraft-bin` | `0.21.0` |
+| `cadcraft-bin` | `0.22.1` |
 | `cli-microsoft365` | `12.1.0` |
 | `commet` | `0.5.2` |
 | `craft-anything` | `0.7.0` |
