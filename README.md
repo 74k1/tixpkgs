@@ -134,7 +134,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | Package | Version |
 |---|---|
 | `anicraft` | `0.3.0` |
-| `anicraft-bin` | `0.3.0` |
+| `anicraft-bin` | `0.4.0` |
 | `arcbrush` | `1.7.7` |
 | `blink-qt` | `7.4.0` |
 | `brimcap` | `1.18.0` |
