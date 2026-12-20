@@ -174,7 +174,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `hylki` | `2.1.3` |
 | `ida-ios-helper` | `1.0.23` |
 | `idahelper` | `1.0.18` |
-| `keeper-sh` | `2.34.14` |
+| `keeper-sh` | `2.34.15` |
 | `lidarr` | `4.0.0.5292` |
 | `lightcraft` | `0.23.0` |
 | `lightcraft-bin` | `0.23.0` |
