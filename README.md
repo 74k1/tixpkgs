@@ -205,7 +205,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `soundcraft` | `0.21.0` |
 | `soundcraft-bin` | `0.21.0` |
 | `texturecraft` | `0.7.4` |
-| `texturecraft-bin` | `0.7.3` |
+| `texturecraft-bin` | `0.7.4` |
 | `thunderbolt` | `0.1.107` |
 | `thunderbolt-cli` | `0.1.107` |
 | `trek` | `5.3.0` |
