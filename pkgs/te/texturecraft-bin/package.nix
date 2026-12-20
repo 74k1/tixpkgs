@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "texturecraft-bin";
-  version = "0.7.3";
+  version = "0.7.4";
 
   src = fetchurl {
     url = "https://github.com/storytold/texturecraft/releases/download/v${finalAttrs.version}/texturecraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-VgmH3ke16F/XjKkra0a6L62CWUWL9QX4CbAp7lBEqbM=";
-        aarch64-linux = "sha256-X3URf0XWGgfManEfMNwBhdo8BQ3Dlmuzk8/nUftc4MI=";
+        x86_64-linux = "sha256-iPuuk9RelOt4RIWNYOQGHLuNXBJVusukWiI3sPs6gSc=";
+        aarch64-linux = "sha256-gBNFKvZXvBPYYDqYGyVOcASWXJS/4zl853JN9LlN75o=";
       }
       .${stdenv.hostPlatform.system};
   };
