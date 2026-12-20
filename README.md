@@ -133,7 +133,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 <!-- BEGIN PACKAGES -->
 | Package | Version |
 |---|---|
-| `anicraft` | `0.3.0` |
+| `anicraft` | `0.4.0` |
 | `anicraft-bin` | `0.4.0` |
 | `arcbrush` | `1.7.7` |
 | `blink-qt` | `7.4.0` |
