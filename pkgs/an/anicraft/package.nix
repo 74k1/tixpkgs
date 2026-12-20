@@ -19,13 +19,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "anicraft";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "anicraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JhWzrIZqcC3V76BDP7buBBLnT/h+AQFbyY/kmCqYWVo=";
+    hash = "sha256-kn7G3LCJDsDK/EnwQTMs9hRHi8ufAkaJ6oePri29d1E=";
   };
 
   buildInputs = [
@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
-  cargoHash = "sha256-dDw0+exdRF/7/WZBb9+2mF6Vsc8Zvi+CMwmuQrKcgq0=";
+  cargoHash = "sha256-v8oR084YcZ26VniWd/x/tvSXVFJ31lfND33JaCa8aQQ=";
 
   cargoBuildFlags = [
     "-p"
