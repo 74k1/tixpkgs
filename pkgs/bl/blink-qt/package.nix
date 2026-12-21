@@ -8,14 +8,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "blink-qt";
-  version = "7.4.0";
+  version = "7.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AGProjects";
     repo = "blink-qt";
     tag = finalAttrs.version;
-    hash = "sha256-qDcxv1wsdYh5QwrB9Qt8s+vN+XRDD6wynWjap3/sGjk=";
+    hash = "sha256-tQlprCAzLnxkv8KFSlzu9+J0US2wWq2GR24DQXrDErw=";
   };
 
   nativeBuildInputs = [ qt6Packages.wrapQtAppsHook ];
