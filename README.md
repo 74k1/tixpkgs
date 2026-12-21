@@ -136,7 +136,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `anicraft` | `0.4.0` |
 | `anicraft-bin` | `0.4.0` |
 | `arcbrush` | `1.7.7` |
-| `blink-qt` | `7.4.0` |
+| `blink-qt` | `7.5.0` |
 | `brimcap` | `1.18.0` |
 | `brscan-skey` | `0.3.6-0` |
 | `cadcraft` | `0.22.1` |
