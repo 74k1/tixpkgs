@@ -135,7 +135,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 |---|---|
 | `anicraft` | `0.4.0` |
 | `anicraft-bin` | `0.4.0` |
-| `arcbrush` | `1.7.7` |
+| `arcbrush` | `1.7.8` |
 | `blink-qt` | `7.5.0` |
 | `brimcap` | `1.18.0` |
 | `brscan-skey` | `0.3.6-0` |
@@ -210,7 +210,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `thunderbolt-cli` | `0.1.107` |
 | `trek` | `5.3.0` |
 | `vectorcraft` | `0.26.0` |
-| `vectorcraft-bin` | `0.26.0` |
+| `vectorcraft-bin` | `0.27.0` |
 | `whowatch` | `1.8.6` |
 | `wordcraft` | `0.21.0` |
 | `wordcraft-bin` | `0.21.0` |
