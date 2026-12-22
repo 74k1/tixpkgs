@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vectorcraft-bin";
-  version = "0.26.0";
+  version = "0.27.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/vectorcraft/releases/download/v${finalAttrs.version}/vectorcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-q8u+oQiHTU/DS41FI73jzc7Q8tghXqUKgk5wRV2mZRM=";
-        aarch64-linux = "sha256-GGFaO+b5pJRTQMzScZKF089WLesiqsOgDZN6cdiLl9E=";
+        x86_64-linux = "sha256-sop3Ff+XMKXUrcmDtjCEYpHCj24jvXT0Qp/LYXgy9IM=";
+        aarch64-linux = "sha256-Grg4g6oRMdteKpBva36pSvFWwg22I7JAYFioby9MhUw=";
       }
       .${stdenv.hostPlatform.system};
   };
