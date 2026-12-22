@@ -12,13 +12,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vectorcraft";
-  version = "0.26.0";
+  version = "0.27.0";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "vectorcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IFnCSNsxcxz5Vr6PGKniwtIi+YJtS6Pk1AqQaR+mbac=";
+    hash = "sha256-YxxvmPqJYS9FPCbO5RNWFPrQDDDiRz6TaN0qSu77pVM=";
   };
 
   buildInputs = [ stdenv.cc.cc.lib ];
@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d' Cargo.toml
   '';
 
-  cargoHash = "sha256-DqgO8SpVXmxh9hhxFEexwHTt2ZBtYxU0NuNScsyM6E0=";
+  cargoHash = "sha256-KL7w9BYJfhm0H4KCSy6hybjv+yXu+Gf10Uesps6/6S8=";
 
   # [profile.release] sets codegen-units = 1. The ThinLTO links of vectorcraft
   # and vectorcraft-cli then run out of memory on a 16 GB GitHub runner.
