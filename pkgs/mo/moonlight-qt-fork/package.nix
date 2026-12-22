@@ -27,19 +27,15 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "moonlight-qt-fork";
-  version = "6.5.12";
+  version = "6.6.0";
 
   src = fetchFromGitHub {
     owner = "qiin2333";
     repo = "moonlight-qt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-imzF6XnOOJ5YGpkBJ4tOAv6kFLrO5IYQVfQYKBOt6Zo=";
+    hash = "sha256-pOI9OgHuGD/JodDhGjF2BCl/gPSY6O0+KW272xAPTy4=";
     fetchSubmodules = true;
   };
-
-  patches = [
-    ./fix-async-loader.patch
-  ];
 
   nativeBuildInputs = [
     qt6.qmake
