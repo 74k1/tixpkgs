@@ -194,6 +194,8 @@ let
   nginxVhostConfig = if nginxEnabled then lib.removeAttrs cfg.nginx [ "locations" "openFirewall" "root" ] else { };
 in
 {
+  meta.maintainers = with lib.maintainers; [ _74k1 ];
+
   options.services.thunderbolt = {
     enable = mkEnableOption "Thunderbolt self-hosted web service";
 
