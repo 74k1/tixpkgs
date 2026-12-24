@@ -4,6 +4,8 @@ let
   cfg = config.services.gpt-load;
 in
 {
+  meta.maintainers = with lib.maintainers; [ _74k1 ];
+
   options.services.gpt-load = {
     enable = lib.mkEnableOption "the GPT-Load API proxy";
     package = lib.mkPackageOption tixpkgs "gpt-load" { };

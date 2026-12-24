@@ -104,6 +104,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://thunderbolt.io";
     license = lib.licenses.mpl20;
     mainProgram = "thunderbolt";
+    maintainers = with lib.maintainers; [ _74k1 ];
     platforms = lib.platforms.linux;
   };
 })

@@ -207,6 +207,7 @@ import { applySchema } from './apply-schema'"
     homepage = "https://thunderbolt.io";
     license = lib.licenses.mpl20;
     mainProgram = "thunderbolt-backend";
+    maintainers = with lib.maintainers; [ _74k1 ];
     platforms = lib.platforms.linux;
   };
 })
