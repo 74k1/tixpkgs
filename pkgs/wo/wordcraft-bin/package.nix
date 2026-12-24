@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wordcraft-bin";
-  version = "0.21.0";
+  version = "0.22.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/wordcraft/releases/download/v${finalAttrs.version}/wordcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-E5zGVudfsaTJRd7OKXh30MJMCROPWOWKBDGWX/S3s1Y=";
-        aarch64-linux = "sha256-F3UkR3GU4eP93p6GT8Eg5qZe7gbDPVf2fIU3TDfbhyI=";
+        x86_64-linux = "sha256-ygkj0gtQ/i1Wp6wrZj0RN1IABo5NjliBYmfEdZ3voZs=";
+        aarch64-linux = "sha256-W75HDoAeKn9eRQ7JsWfwhiLZNaZ4sQJb7l3vmkT421c=";
       }
       .${stdenv.hostPlatform.system};
   };
