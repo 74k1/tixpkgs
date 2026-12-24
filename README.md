@@ -183,7 +183,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `m5stack-imager` | `3.0.0` |
 | `materialcraft` | `0.5.1` |
 | `materialcraft-bin` | `0.5.0` |
-| `moonlight-qt-fork` | `6.6.0` |
+| `moonlight-qt-fork` | `6.6.1` |
 | `mpdq` | `2.4.8` |
 | `mtkclient` | `2.1.4` |
 | `multi-scrobbler` | `0.21.7` |
