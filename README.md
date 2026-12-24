@@ -183,6 +183,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `m5stack-imager` | `3.0.0` |
 | `materialcraft` | `0.5.1` |
 | `materialcraft-bin` | `0.5.0` |
+| `mermaid-ascii` | `1.6.2` |
 | `moonlight-qt-fork` | `6.6.1` |
 | `mpdq` | `2.4.8` |
 | `mtkclient` | `2.1.4` |
@@ -192,6 +193,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `pcre` | `8.45` |
 | `pdfcraft` | `0.23.2` |
 | `pdfcraft-bin` | `0.23.2` |
+| `pele-svg` | `1.13.0` |
 | `photocraft` | `0.24.6` |
 | `photocraft-bin` | `0.24.6` |
 | `pipemixer` | `0.5.1` |
