@@ -7,13 +7,13 @@
   nodejs_24,
 }:
 let
-  version = "1.4.12";
+  version = "1.4.14";
 
   src = fetchFromGitHub {
     owner = "HolyArrs";
     repo = "HolyArrs";
     tag = version;
-    hash = "sha256-m1wbyn+JL+HHzJfcAnXJyzGHkvcNB4vX6V++5o+1cU4=";
+    hash = "sha256-lbpNNnjcrNWVlIdDIhR+8M4uOkED8fZbdF1F5MnGMSI=";
   };
 
   web = buildNpmPackage {
@@ -24,7 +24,7 @@ let
     sourceRoot = "${src.name}/app/frontend";
 
     nodejs = nodejs_24;
-    npmDepsHash = "sha256-yUaFA4Bfc8Udk9x8nn8e9tbJI6umxwP1uIgKIiwYejI=";
+    npmDepsHash = "sha256-HQg1uyzwvhoZUcbVJSN9O/D29aP6ocS9yB7q4yf5XNw=";
     # Upstream installs with `npm ci --ignore-scripts`.
     npmRebuildFlags = [ "--ignore-scripts" ];
 
