@@ -146,7 +146,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `craft-anything` | `0.7.0` |
 | `craft-anything-bin` | `0.7.0` |
 | `deckcraft` | `0.20.0` |
-| `deckcraft-bin` | `0.20.0` |
+| `deckcraft-bin` | `0.21.0` |
 | `degoog` | `1.3.0` |
 | `degoog-mcp` | `0.5.0` |
 | `designcraft` | `0.23.0` |
