@@ -18,14 +18,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "deckcraft-bin";
-  version = "0.20.0";
+  version = "0.21.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/deckcraft/releases/download/v${finalAttrs.version}/deckcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-UjIR1UCom/npdQ7Qjf5bAKNafDPosPujF11UJgG+WLc=";
-        aarch64-linux = "sha256-lqZrE9B1GV1c2BPB1RRLfx20LSO1oTiJ8p0qmyzTwtc=";
+        x86_64-linux = "sha256-jK5AjtsZLVW4FKfj7G/0KmwbHsBjLrVe5I7NI2Hc7Cw=";
+        aarch64-linux = "sha256-R3RKPwkg+PI7Q+Z9wUy7YIkxjY1kVMBet3sYMkFFh38=";
       }
       .${stdenv.hostPlatform.system};
   };
