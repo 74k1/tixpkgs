@@ -170,7 +170,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `gridcraft` | `0.20.0` |
 | `gridcraft-bin` | `0.20.0` |
 | `grimmory` | `3.5.0` |
-| `holyarrs` | `1.4.14` |
+| `holyarrs` | `1.4.15` |
 | `hylki` | `2.2.0` |
 | `ida-ios-helper` | `1.0.23` |
 | `idahelper` | `1.0.18` |
