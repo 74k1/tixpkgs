@@ -184,7 +184,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `materialcraft` | `0.5.1` |
 | `materialcraft-bin` | `0.5.0` |
 | `mermaid-ascii` | `1.6.2` |
-| `moonlight-qt-fork` | `6.6.1` |
+| `moonlight-qt-fork` | `6.6.2` |
 | `mpdq` | `2.4.8` |
 | `mtkclient` | `2.1.4` |
 | `multi-scrobbler` | `0.21.7` |
