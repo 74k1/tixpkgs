@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lightcraft-bin";
-  version = "0.23.0";
+  version = "0.24.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/lightcraft/releases/download/v${finalAttrs.version}/lightcraft-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-V11Eb9tpAdjircKPs/FMzOLyd84s5vcLMHuBbT4W8ec=";
-        aarch64-linux = "sha256-VD4ykUbAJF/vZykDpX/6S2ELyKgNbni8adf2tAtGX18=";
+        x86_64-linux = "sha256-Uy6Mw2j67NLtLHx48wX0FOog1NjoDppAiGoFUlCwR10=";
+        aarch64-linux = "sha256-dLOfMKVvU/pVq1Qc5JRl/pDlOPe4CXBV0Fa2PPG/CaA=";
       }
       .${stdenv.hostPlatform.system};
   };
