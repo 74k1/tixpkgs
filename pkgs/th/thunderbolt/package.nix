@@ -20,7 +20,7 @@
 stdenvNoCC.mkDerivation (finalAttrs:
 let
   pname = "thunderbolt";
-  version = "0.1.107";
+  version = "0.1.182";
 in
 {
   inherit pname version;
@@ -29,7 +29,7 @@ in
     owner = "thunderbird";
     repo = "thunderbolt";
     tag = "v${version}";
-    hash = "sha256-CBt8vGUO2w9SlU0lwTVrg+mKekN8D4Dd7JJQUEzGQjQ=";
+    hash = "sha256-O8VeRO6dG52IPcWQSHsO9vJbbewnX0x3foFL0V/UQMk=";
   };
 
   frontendNodeModules = stdenvNoCC.mkDerivation {
@@ -68,7 +68,7 @@ in
       runHook postInstall
     '';
 
-    outputHash = "sha256-52k5WXgmoR7MeV1HozLklTIXyxMjvdhaZO13gSULc8M=";
+    outputHash = "sha256-QdD3jGEQE9xk0qQ7ERsZ2oaPBtTFVPifW+GOnA5tsDk=";
     outputHashMode = "recursive";
   };
 
@@ -114,7 +114,7 @@ in
       runHook postInstall
     '';
 
-    outputHash = "sha256-0YS6Iyh+xwRs4OzmAriyVgJ58oRcu2+DymjIylGfDHs=";
+    outputHash = "sha256-/37b20MQCLzxf+fjdG7jWQkOmRoa7y7oT0l7k/qFP3w=";
     outputHashMode = "recursive";
   };
 
