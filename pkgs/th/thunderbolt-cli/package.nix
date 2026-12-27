@@ -7,12 +7,12 @@
 }:
 
 let
-  version = "0.1.107";
+  version = "0.1.182";
   src = fetchFromGitHub {
     owner = "thunderbird";
     repo = "thunderbolt";
     tag = "v${version}";
-    hash = "sha256-CBt8vGUO2w9SlU0lwTVrg+mKekN8D4Dd7JJQUEzGQjQ=";
+    hash = "sha256-O8VeRO6dG52IPcWQSHsO9vJbbewnX0x3foFL0V/UQMk=";
   };
 in
 
@@ -59,7 +59,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       runHook postInstall
     '';
 
-    outputHash = "sha256-lTSKqrUEt3EzW8dzuLjK2Y7+J4viWtvp98HEk0XTcXA=";
+    outputHash = "sha256-Pj8GSXUlwS+gjQUALab5azYcnLtRchj8jHuaxk37eyE=";
     outputHashMode = "recursive";
   };
 
@@ -75,6 +75,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     cp -R ${finalAttrs.cliNodeModules} node_modules
     chmod -R u+rwX node_modules
+    # Shared code under ../shared/ resolves bare imports from the repo root.
+    chmod u+w ..
+    ln -s "$PWD/node_modules" ../node_modules
 
     runHook postConfigure
   '';
