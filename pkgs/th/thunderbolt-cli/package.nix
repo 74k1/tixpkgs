@@ -75,6 +75,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     cp -R ${finalAttrs.cliNodeModules} node_modules
     chmod -R u+rwX node_modules
+    # Shared code under ../shared/ resolves bare imports from the repo root.
+    chmod u+w ..
+    ln -s "$PWD/node_modules" ../node_modules
 
     runHook postConfigure
   '';
