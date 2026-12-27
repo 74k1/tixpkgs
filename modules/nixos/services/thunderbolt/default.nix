@@ -242,8 +242,8 @@ in
         Environment file loaded by the Thunderbolt backend.
 
         This is the recommended place for secrets such as `BETTER_AUTH_SECRET`,
-        `OIDC_CLIENT_SECRET`, `RESEND_API_KEY`, inference provider API keys, and
-        PowerSync secrets.
+        `SECRETS_ENCRYPTION_KEY`, `OIDC_CLIENT_SECRET`, `RESEND_API_KEY`,
+        inference provider API keys, and PowerSync secrets.
       '';
     };
 

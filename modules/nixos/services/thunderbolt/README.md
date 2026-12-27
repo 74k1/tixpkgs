@@ -43,6 +43,7 @@ Example `environmentFile` contents for the default `authMode = "oidc"`:
 
 ```env
 BETTER_AUTH_SECRET=replace-with-a-random-secret
+SECRETS_ENCRYPTION_KEY=replace-with-output-of-openssl-rand-base64-32
 OIDC_CLIENT_ID=thunderbolt
 OIDC_CLIENT_SECRET=replace-with-your-oidc-client-secret
 OIDC_ISSUER=https://sso.example.com/realms/thunderbolt
@@ -90,4 +91,4 @@ The verified path in this module is the default `pglite` setup.
 ## Notes
 
 - `authMode` defaults to `oidc`, which matches the upstream self-hosted flow.
-- If you switch to `authMode = "consumer"`, the service can start with only `BETTER_AUTH_SECRET`, but sign-in still needs upstream mail or OAuth configuration to be useful.
+- If you switch to `authMode = "consumer"`, the service can start with only `BETTER_AUTH_SECRET` and `SECRETS_ENCRYPTION_KEY`, but sign-in still needs upstream mail or OAuth configuration to be useful.

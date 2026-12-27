@@ -11,16 +11,12 @@
   showAppDownloads ? false,
   bypassWaitlist ? false,
   skipOnboarding ? false,
-  # Database/sync mode baked into the web frontend. Defaults to local-only
-  # "wa-sqlite" (no PowerSync server / Postgres needed). Set to "powersync" to
-  # get the upstream sync architecture back (requires a PowerSync service).
-  syncMode ? "wa-sqlite",
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs:
 let
   pname = "thunderbolt";
-  version = "0.1.107";
+  version = "0.1.182";
 in
 {
   inherit pname version;
@@ -29,7 +25,7 @@ in
     owner = "thunderbird";
     repo = "thunderbolt";
     tag = "v${version}";
-    hash = "sha256-CBt8vGUO2w9SlU0lwTVrg+mKekN8D4Dd7JJQUEzGQjQ=";
+    hash = "sha256-O8VeRO6dG52IPcWQSHsO9vJbbewnX0x3foFL0V/UQMk=";
   };
 
   frontendNodeModules = stdenvNoCC.mkDerivation {
@@ -68,7 +64,7 @@ in
       runHook postInstall
     '';
 
-    outputHash = "sha256-52k5WXgmoR7MeV1HozLklTIXyxMjvdhaZO13gSULc8M=";
+    outputHash = "sha256-QdD3jGEQE9xk0qQ7ERsZ2oaPBtTFVPifW+GOnA5tsDk=";
     outputHashMode = "recursive";
   };
 
@@ -114,7 +110,7 @@ in
       runHook postInstall
     '';
 
-    outputHash = "sha256-0YS6Iyh+xwRs4OzmAriyVgJ58oRcu2+DymjIylGfDHs=";
+    outputHash = "sha256-/37b20MQCLzxf+fjdG7jWQkOmRoa7y7oT0l7k/qFP3w=";
     outputHashMode = "recursive";
   };
 
@@ -134,25 +130,6 @@ in
     runHook postConfigure
   '';
 
-  patchPhase = lib.optionalString (syncMode == "wa-sqlite") ''
-    runHook prePatch
-
-    # Local-only web DB: wa-sqlite instead of a PowerSync sync client, and apply
-    # the app schema (CREATE TABLEs) at init since there's no PowerSync to do it.
-    substituteInPlace src/lib/platform.ts \
-      --replace-fail "return 'powersync'" "return 'wa-sqlite'"
-    substituteInPlace src/db/wa-sqlite-database.ts \
-      --replace-fail "import { WaSQLiteWorkerClient } from './wa-sqlite-worker-client'" \
-                     "import { WaSQLiteWorkerClient } from './wa-sqlite-worker-client'
-import { applySchema } from './apply-schema'"
-    substituteInPlace src/db/wa-sqlite-database.ts \
-      --replace-fail "    this._db = drizzle(driver, { schema })" \
-                     "    this._db = drizzle(driver, { schema })
-    await applySchema(this._db)"
-
-    runHook postPatch
-  '';
-
   buildPhase = ''
     runHook preBuild
 
@@ -161,10 +138,6 @@ import { applySchema } from './apply-schema'"
     export VITE_SHOW_APP_DOWNLOADS=${lib.boolToString showAppDownloads}
     export VITE_BYPASS_WAITLIST=${lib.boolToString bypassWaitlist}
     export VITE_SKIP_ONBOARDING=${lib.boolToString skipOnboarding}
-
-    substituteInPlace vite.config.ts \
-      --replace-fail "execSync('powersync-web copy-assets --output public', { stdio: 'inherit' })" \
-                     "execSync('${lib.getExe nodejs} node_modules/@powersync/web/bin/powersync.cjs copy-assets --output public', { stdio: 'inherit' })"
 
     ${lib.getExe nodejs} node_modules/vite/bin/vite.js build
     find dist -type f -name '*.map' -delete
