@@ -211,7 +211,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `texturecraft-bin` | `0.7.4` |
 | `thunderbolt` | `0.1.182` |
 | `thunderbolt-cli` | `0.1.182` |
-| `trek` | `5.3.0` |
+| `trek` | `5.3.1` |
 | `vectorcraft` | `0.27.0` |
 | `vectorcraft-bin` | `0.27.0` |
 | `whowatch` | `1.8.6` |
