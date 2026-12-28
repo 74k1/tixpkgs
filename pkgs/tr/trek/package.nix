@@ -9,19 +9,19 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "trek";
-  version = "5.3.0";
+  version = "5.3.1";
 
   src = fetchFromGitHub {
     owner = "liketrek";
     repo = "TREK";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-v738Jcs3QPdHDzj3rUif1qvOQhgFormIgZJ971TsjBM=";
+    hash = "sha256-E1jmC9HpjEzdAPkGAe544U7Fm8/j4AwfbRebi3Koty8=";
   };
 
   # TREK is an npm workspaces monorepo (client + server + shared) driven by a
   # single root package-lock.json. Fetcher v2 enables packument caching, which
   # is required for workspaces to resolve through `npm ci`.
-  npmDepsHash = "sha256-syNmrguzHcgRa9ExVmj5DcL5wMhc5KI0YQCR2RdW3+A=";
+  npmDepsHash = "sha256-ULhrxM1zH7g/gYkcq5wJWMhiaPw8duIhlMB/bz/z39A=";
   npmDepsFetcherVersion = 2;
 
   nodejs = nodejs_22;
