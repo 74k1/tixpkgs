@@ -7,13 +7,13 @@
   nodejs_24,
 }:
 let
-  version = "1.4.16";
+  version = "1.4.20";
 
   src = fetchFromGitHub {
     owner = "HolyArrs";
     repo = "HolyArrs";
     tag = version;
-    hash = "sha256-pJLjblKj692OtpT/06K4198YxzNmFi6YL3b74RNg8L0=";
+    hash = "sha256-yk4yIDiWQzQXVXEOHYx51lSiMOx8cytO55CJZV2bvIo=";
   };
 
   web = buildNpmPackage {
@@ -42,7 +42,7 @@ buildGo127Module (finalAttrs: {
   pname = "holyarrs";
   inherit version src;
 
-  vendorHash = "sha256-VN+q26F1dmnSBbqvkHFIwehcT7tw7MUXdgUUP2Mju6M=";
+  vendorHash = "sha256-Mo4XO4X9qUFNkgcBq3rlKB/NNgzcqdn0158McA/n0SM=";
 
   # nixpkgs can trail upstream by a Go patch release. Any 1.27 toolchain builds it.
   postPatch = ''
