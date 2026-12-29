@@ -13,13 +13,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "photocraft";
-  version = "0.24.6";
+  version = "0.25.0";
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "photocraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-x9Y8LQIQuoEZyIYXjTjbaD26ZWOEqJMDS4jhPA1+wto=";
+    hash = "sha256-HL5nUGanOZSMCJWLvX0vio0rgvwS48ljYu1NSkTD/Xg=";
   };
 
   buildInputs = [ stdenv.cc.cc.lib ];
@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d; /^hayro-cmap = /d; /^hayro-postscript = /d; /^krilla = /d' Cargo.toml
   '';
 
-  cargoHash = "sha256-fsbGGMrBPgFK6iyuF+yccnrzfPFdP7ETSbJn/Ot0BZI=";
+  cargoHash = "sha256-Egjz7yC5KFdGTgNi8PJIfumEj8ygoa8U/sG6Y1k27gQ=";
 
   cargoBuildFlags = [
     "-p"
