@@ -195,7 +195,7 @@ Packages can be used using `inputs.tixpkgs.packages.${pkgs.stdenv.hostPlatform.s
 | `pdfcraft-bin` | `0.23.2` |
 | `pele-svg` | `1.13.0` |
 | `photocraft` | `0.24.6` |
-| `photocraft-bin` | `0.24.6` |
+| `photocraft-bin` | `0.25.0` |
 | `pipemixer` | `0.5.1` |
 | `qcom-va-driver` | `1.2.0` |
 | `ratex` | `0.1.16` |
