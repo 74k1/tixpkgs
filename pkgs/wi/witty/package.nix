@@ -35,16 +35,16 @@ let
     src = fetchFromGitHub {
       owner = "vlang";
       repo = "v";
-      rev = "2b4f66250598923eeefd9d247fceca4e0d87537d";
-      hash = "sha256-pjAoD8WRGJzavgHGffmOhQl7SQwbjYj35EumAkdW4SY=";
+      rev = "afb71cba36032c14a5aaa2193d12c7b1b9099a35";
+      hash = "sha256-yc2cqpq+bLJPL9WchfieqcMBsvbHE3ksSYcugkkBxtM=";
     };
 
     env = old.env // {
       VC = fetchFromGitHub {
         owner = "vlang";
         repo = "vc";
-        rev = "3a4ec5cb3d2e3513485b50822d551a628c69b01a";
-        hash = "sha256-bx+P1jNXwRU/wUHRVbRquiUCjLSmfJMcTpFrvBfGxaM=";
+        rev = "2fe3b09a2b0a06426771be95423ad4223d20f01b";
+        hash = "sha256-3tVI6IrvlPWB0UtH/4fVFNhEgOdToCcMPZ5Lvo82ulU=";
       };
       BOOTSTRAP_CACHE_WARMUP = 0;
     };
@@ -69,13 +69,13 @@ let
 in
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "witty";
-  version = "0.0.13";
+  version = "0.0.15";
 
   src = fetchFromGitHub {
     owner = "witty-terminal";
     repo = "witty";
     tag = finalAttrs.version;
-    hash = "sha256-TAaIwRhsFLrYkSax27nYg78Yha8ZXp3ukTzZ3epO7L0=";
+    hash = "sha256-Oh3kCDUMV5TPgsunpMBAtqVHK9mP0ZsAZVzX7VpGstA=";
   };
 
   # The build fetches V UI unless this marker names the revision that it expects.
