@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "craft-anything-bin";
-  version = "0.7.0";
+  version = "0.8.0";
 
   src = fetchurl {
     url = "https://github.com/storytold/craft-anything/releases/download/v${finalAttrs.version}/craft-anything-${finalAttrs.version}-linux-${stdenv.hostPlatform.parsed.cpu.name}.deb";
     hash =
       {
-        x86_64-linux = "sha256-VlZY3YFOUbNCyTr2kZCjA+cv4JQd4REltGFKOe3qtKY=";
-        aarch64-linux = "sha256-KIZOCsRhGayYQKoAI9ykz/qREZLfD2/rR64gjfNGAmI=";
+        x86_64-linux = "sha256-QfvNlrp8pmzXwRvxocYHdqPbHxkMxrArLrJbPE9ZPb8=";
+        aarch64-linux = "sha256-wvDpkrqO9hezjmKFILt1puhQ4anuOl0T4IHPax6EgVE=";
       }
       .${stdenv.hostPlatform.system};
   };
