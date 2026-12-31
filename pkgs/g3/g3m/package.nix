@@ -80,14 +80,14 @@ let
 in
 python314Packages.buildPythonApplication (finalAttrs: {
   pname = "g3m";
-  version = "3.4.8";
+  version = "3.4.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "y114git";
     repo = "G3M";
     tag = finalAttrs.version;
-    hash = "sha256-KBodvT0YUnz0vNOebb1R3+RgKctK4ClNU+jebsZMaQU=";
+    hash = "sha256-rvroOZ+Xt+4OH2eomdQ7Yzwaak+8gWzSmwlgPXqAKjw=";
   };
 
   patches = [ ./runtime-paths.patch ];
