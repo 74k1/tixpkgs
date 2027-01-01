@@ -25,16 +25,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hylki";
-  version = "2.3.2";
+  version = "2.4.0";
 
   src = fetchFromGitHub {
     owner = "hyprlab";
     repo = "hylki";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-92t0BbqSG5Tl80+esykyw43B0IlEhFO78AJL24qpJAc=";
+    hash = "sha256-CjxjkY4kPCFX9Ccmdbk7OPkWkcWB8NJ2Nkxma8PWt9A=";
   };
 
-  cargoHash = "sha256-epLYWPINEefI7gjA9JebxSi/J4rJA5csHxT9rVb1P4c=";
+  cargoHash = "sha256-1EbGc7ilUQkKGGhFfqIAmUud9ZnDaFM4ahIrbyvoGkU=";
 
   nativeBuildInputs = [
     pkg-config
