@@ -30,21 +30,21 @@ let
   # Witty follows V master and does not compile with the V release in nixpkgs.
   # The SBOM of each Witty release records the V and vc revisions of its build.
   vlang' = vlang.overrideAttrs (old: {
-    version = "0.5.3-unstable-2026-12-30";
+    version = "0.5.3-unstable-2027-01-01";
 
     src = fetchFromGitHub {
       owner = "vlang";
       repo = "v";
-      rev = "afb71cba36032c14a5aaa2193d12c7b1b9099a35";
-      hash = "sha256-yc2cqpq+bLJPL9WchfieqcMBsvbHE3ksSYcugkkBxtM=";
+      rev = "95c608d888b5b08f69ef3d575587d2693f80eee4";
+      hash = "sha256-LS9Yopw/KQYTVuXXJjTMMrR1kNrUFY8MX9OzrVyoIl0=";
     };
 
     env = old.env // {
       VC = fetchFromGitHub {
         owner = "vlang";
         repo = "vc";
-        rev = "2fe3b09a2b0a06426771be95423ad4223d20f01b";
-        hash = "sha256-3tVI6IrvlPWB0UtH/4fVFNhEgOdToCcMPZ5Lvo82ulU=";
+        rev = "c178114792930a3b6445692fe56c1232dda9a074";
+        hash = "sha256-7KZHQvendrtO+ahL9z/eiompNoxU8kCAFG+qVk9FcOk=";
       };
       BOOTSTRAP_CACHE_WARMUP = 0;
     };
@@ -63,19 +63,19 @@ let
   ui = fetchFromGitHub {
     owner = "vlang";
     repo = "ui";
-    rev = "ff934e46656379ee41b37729865597fbbf00c8fe";
-    hash = "sha256-NS+PdZloiBY4bSJH3YVrSeR4IG0PoMc73n1woqJunwo=";
+    rev = "c7b05b6dc2dea4757959e42176e2e79536e3d31d";
+    hash = "sha256-0q5AGi4Zj1ST6asv5ZvwXVMkb1pEoYqH8jlWyxXWT+g=";
   };
 in
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "witty";
-  version = "0.0.15";
+  version = "0.0.16";
 
   src = fetchFromGitHub {
     owner = "witty-terminal";
     repo = "witty";
     tag = finalAttrs.version;
-    hash = "sha256-Oh3kCDUMV5TPgsunpMBAtqVHK9mP0ZsAZVzX7VpGstA=";
+    hash = "sha256-zBGG6Z7onbheMGTgrdB8QokqPAqn23yr0v08mRJZUbA=";
   };
 
   # The build fetches V UI unless this marker names the revision that it expects.
