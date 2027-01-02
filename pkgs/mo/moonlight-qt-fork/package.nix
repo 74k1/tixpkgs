@@ -27,13 +27,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "moonlight-qt-fork";
-  version = "6.6.3";
+  version = "6.6.4";
 
   src = fetchFromGitHub {
     owner = "qiin2333";
     repo = "moonlight-qt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FUQLzIU1wWRNDpphLtTOIkA6+gji7EfvNKf9E0NO6g0=";
+    hash = "sha256-unlDowU0q1vv4BDib/XsiDsHTuFeEW1TG1PEMzM/ArU=";
     fetchSubmodules = true;
   };
 
